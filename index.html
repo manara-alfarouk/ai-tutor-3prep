@@ -42,18 +42,34 @@ header.top p{opacity:.92;font-size:14px;margin-top:4px}
 .hero{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
 .hero h2{font-size:22px;font-weight:900}
 .hero p{color:var(--muted);font-size:13.5px;margin-top:4px}
-.board{background:var(--board);color:var(--board-ink);border-radius:20px;padding:18px;margin-top:16px;box-shadow:0 10px 30px rgba(18,58,44,.25)}
-.board h3{color:var(--chalk);font-size:17px;font-weight:800;margin-bottom:10px}
-.step{background:rgba(255,255,255,.06);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14.5px;display:none}
-.step.on{display:block;animation:pop .25s ease}
+.board{background:#ffffff;color:var(--ink);border:1.5px solid var(--line);border-radius:20px;padding:18px;margin-top:16px;box-shadow:0 10px 26px rgba(29,27,46,.09)}
+.board h3{color:var(--pri-d);font-size:17px;font-weight:800;margin-bottom:10px}
+.stage{position:relative;min-height:190px;border-radius:16px;background:repeating-linear-gradient(#ffffff,#ffffff 30px,#f4f7ff 31px);border:1px dashed #d9d2f5;display:flex;align-items:center;justify-content:center;padding:16px}
+.empty{color:var(--muted);font-size:14px;text-align:center;line-height:2}
+.empty b{color:var(--pri-d)}
+.frame{display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;width:100%}
+.frame.on{display:flex;animation:pop .3s ease}
+.frame .fx{font-size:16px;line-height:2}
+.frame .math{direction:ltr;unicode-bidi:isolate;display:inline-block;background:#efeaff;border-radius:8px;padding:2px 10px;font-weight:700;color:var(--pri-d);font-size:16px}
+.frame .math.big{display:inline-block;font-size:23px;padding:10px 18px;background:#f6f3ff;border:2px dashed #c9bfff;margin:4px}
+.frame .vocab{justify-content:center}
+.frame .vocab span{background:#faf9ff;border:1px solid var(--line);color:var(--ink)}
+.frame .vocab b{color:var(--pri-d)}
+.frame table.t td,.frame table.t th{border-color:#ddd7f2}
+.frame table.t th{color:var(--pri-d)}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#e6e2f5;transition:.2s}
+.dots i.on{background:var(--pri);transform:scale(1.15)}
+.controls{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.whybtn{background:#fff;border:2px solid var(--amber);color:#8a6100;border-radius:14px;padding:11px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.why .box{background:#fff7e6;border:1.5px dashed var(--amber);color:#7a5a00}
+.why .box::before{content:'🧑‍🏫 بص يا بطل، ';font-weight:800;color:#8a6100}
+.prog{height:6px;background:#efecf8;border-radius:99px;margin-top:12px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--amber);width:0;transition:width .45s}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.math{direction:ltr;unicode-bidi:isolate;display:inline-block;background:rgba(255,255,255,.1);border-radius:8px;padding:2px 10px;font-weight:700;color:#fff;font-size:15px}
-.math.big{display:block;text-align:center;font-size:17px;padding:10px;margin-top:6px}
 sup{font-size:.68em}
 .why{margin-top:8px}
 .why>button{background:var(--amber);color:#4a3400;border:none;border-radius:10px;padding:6px 14px;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
-.why .box{display:none;background:rgba(255,233,168,.14);border:1.5px dashed var(--chalk);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13.5px;color:var(--chalk)}
-.why .box.on{display:block}
 .nextbtn{display:block;width:100%;margin-top:14px;background:var(--pri);color:#fff;border:none;border-radius:14px;padding:13px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
 .nextbtn:disabled{background:#3a5a4c;color:#9fc4b2;cursor:default}
 .playbtn{display:block;width:100%;margin-top:12px;background:var(--amber);color:#4a3400;border:none;border-radius:14px;padding:12px;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
@@ -75,12 +91,24 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
 .teacher .face::after{content:'';position:absolute;bottom:11px;left:50%;transform:translateX(-50%);width:17px;height:9px;border-bottom:3px solid #7a4a21;border-radius:50%}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.15)}}
-.teacher .say{background:#fff;color:#123a2c;border-radius:12px;padding:5px 12px;font-size:12.5px;font-weight:800;position:relative}
-.teacher .say::before{content:'';position:absolute;right:-6px;top:50%;transform:translateY(-50%);border:6px solid transparent;border-right:none;border-left-color:#fff;border-left-width:8px}
-.prog{height:6px;background:rgba(255,255,255,.15);border-radius:99px;margin-top:12px;overflow:hidden}
-.prog>i{display:block;height:100%;background:var(--amber);width:0;transition:width .45s}
-.step .ord{display:inline-block;background:var(--amber);color:#4a3400;border-radius:8px;padding:1px 10px;font-weight:800;font-size:12px;margin-inline-end:6px}
-.why .box::before{content:'🧑‍🏫 بص يا بطل، ';font-weight:800}
+.teacher .say{background:#efeaff;color:var(--pri-d);border-radius:12px;padding:5px 12px;font-size:12.5px;font-weight:800;position:relative}
+.teacher .say::before{content:'';position:absolute;right:-6px;top:50%;transform:translateY(-50%);border:6px solid transparent;border-right:none;border-left-color:#efeaff;border-left-width:8px}
+.frame .ord{display:inline-block;background:var(--amber);color:#4a3400;border-radius:8px;padding:2px 14px;font-weight:800;font-size:13px;animation:ordpop .4s .05s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes ordpop{from{transform:scale(0) rotate(-12deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.frame.on .fx{animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.frame .math.big{animation:lawpop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes lawpop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.stage{overflow:hidden}
+.stage .blob{position:absolute;border-radius:50%;filter:blur(28px);opacity:.55;animation:drift 9s infinite ease-in-out alternate;z-index:0}
+.stage .blob.b1{width:130px;height:130px;background:#dcd3ff;top:-42px;left:-30px}
+.stage .blob.b2{width:110px;height:110px;background:#ffe3ad;bottom:-42px;right:-22px;animation-delay:-4s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(26px,18px) scale(1.16)}}
+.stage .flo{position:absolute;font-size:20px;opacity:.25;animation:floaty 5s infinite ease-in-out;pointer-events:none;z-index:0}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+.frame,.empty{position:relative;z-index:2}
+.prog>i{background:linear-gradient(90deg,var(--amber),#ffe1a1,var(--amber));background-size:200% 100%;animation:shimmer 1.6s linear infinite}
+@keyframes shimmer{from{background-position:0 0}to{background-position:200% 0}}
 .vocab{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .vocab span{background:rgba(255,255,255,.08);border-radius:10px;padding:6px 10px;font-size:13px}
 .vocab b{color:var(--chalk)}
@@ -106,12 +134,12 @@ table.t th{color:var(--chalk)}
 </head>
 <body>
 <div id="app"></div>
-<script src="data-math-a.js?v=3"></script>
-<script src="data-math-b.js?v=3"></script>
-<script src="data-science.js?v=3"></script>
-<script src="data-social.js?v=3"></script>
-<script src="data-arabic.js?v=3"></script>
-<script src="data-english.js?v=3"></script>
+<script src="data-math-a.js?v=4"></script>
+<script src="data-math-b.js?v=4"></script>
+<script src="data-science.js?v=4"></script>
+<script src="data-social.js?v=4"></script>
+<script src="data-arabic.js?v=4"></script>
+<script src="data-english.js?v=4"></script>
 <script>
 const $ = s => document.querySelector(s);
 window.TUTOR = window.TUTOR || {};
@@ -220,9 +248,22 @@ function lessonView(sid, idx, play){
     <div class="board" id="b${bi}">
       <div class="teacher"><div class="face"></div><div class="say">${sec.say||'يلا بينا نفهمها واحدة واحدة 👇'}</div></div>
       <h3>${sec.h}</h3>
-      ${escSteps(sec.steps, sec.ord?ORD:null)}
-      <div class="prog"><i data-prog="b${bi}"></i></div>
-      ${sec.steps.length>1?`<button class="playbtn" data-board="b${bi}" data-audio="audio/${sid}-l${idx}-b${bi}.ogg">▶️ اشرحهولي زي الفيديو</button><button class="nextbtn" data-board="b${bi}">${sec.next||'الخطوة اللي بعدها 👇'}</button>`:''}
+      <div class="stage">
+        <div class="empty">🧑‍🏫 السبورة لسه فاضية…<br><b>دوس «ابدأ الشرح»</b> وهتتكتب قدامك خطوة بخطوة</div>
+        ${sec.steps.map((s,i)=>`
+        <div class="frame" data-fi="${i}">
+          ${sec.ord&&sec.steps.length>1?`<span class="ord">${ORD[i]||''}</span>`:''}
+          <div class="fx">${s.x}</div>
+          ${s.why?`<div class="why"><div class="box">${s.why}</div></div>`:''}
+        </div>`).join('')}
+      </div>
+      <div class="dots">${sec.steps.map((_,i)=>`<i data-di="${i}"></i>`).join('')}</div>
+      <div class="prog"><i></i></div>
+      <div class="controls">
+        <button class="playbtn" data-board="b${bi}" data-audio="audio/${sid}-l${idx}-b${bi}.ogg">▶️ ابدأ الشرح</button>
+        ${sec.steps.length>1?`<button class="nextbtn" data-board="b${bi}">الخطوة اللي بعدها 👇</button>`:''}
+        ${sec.steps.some(s=>s.why)?`<button class="whybtn" data-board="b${bi}">مش فاهم الخطوة دي 🤔</button>`:''}
+      </div>
     </div>`).join('');
   let prac = (d.practice && d.practice.length) ? `
     <div class="practice"><h3>✏️ ${d.practiceTitle||'جرب بنفسك'}</h3>
@@ -289,54 +330,70 @@ function wire(){
   document.querySelectorAll('.q>button').forEach(b=>{
     b.onclick = ()=>{ b.parentElement.querySelector('.ans').classList.toggle('on'); };
   });
-  document.querySelectorAll('.nextbtn').forEach(btn=>{
-    const board = document.getElementById(btn.dataset.board);
-    const steps = board.querySelectorAll('.step');
-    const update = ()=>{
-      const visible = board.querySelectorAll('.step.on').length;
-      if(visible >= steps.length){ btn.disabled = true; btn.textContent = 'خلصنا الجزء ده ✅'; }
-    };
-    btn.onclick = ()=>{
-      for(let i=0;i<steps.length;i++){
-        if(!steps[i].classList.contains('on')){ steps[i].classList.add('on'); steps[i].scrollIntoView({behavior:'smooth',block:'center'}); break; }
-      }
-      update(); setProg(board);
-    };
-    update();
+  document.querySelectorAll('.board .stage').forEach(st=>{
+    st.insertAdjacentHTML('afterbegin','<span class="blob b1"></span><span class="blob b2"></span>');
+    const h=st.closest('.board').querySelector('h3');
+    const em=h ? ((h.textContent.match(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/gu)||['✨'])[0]) : '✨';
+    for(let i=0;i<3;i++){
+      const s=document.createElement('span');
+      s.className='flo'; s.textContent=em;
+      s.style.left=(6+i*36+Math.random()*12)+'%';
+      s.style.top=(8+Math.random()*68)+'%';
+      s.style.animationDelay=(-i*1.7)+'s';
+      st.appendChild(s);
+    }
   });
-  function setProg(board){
-    const p = board.querySelector('.prog>i'); if(!p) return;
-    const steps = board.querySelectorAll('.step');
-    const on = board.querySelectorAll('.step.on').length;
-    p.style.width = (on/steps.length*100)+'%';
-  }
-  document.querySelectorAll('.board').forEach(setProg);
-  document.querySelectorAll('.playbtn').forEach(btn=>{
-    const board = document.getElementById(btn.dataset.board);
-    const steps = [...board.querySelectorAll('.step')];
-    const next = board.querySelector('.nextbtn');
-    let timer = null, audio = null;
-    btn.onclick = ()=>{
-      if(timer){ // stop
+  document.querySelectorAll('.board').forEach(board=>{
+    const frames=[...board.querySelectorAll('.frame')];
+    const empty=board.querySelector('.empty');
+    const dots=[...board.querySelectorAll('.dots i')];
+    const play=board.querySelector('.playbtn');
+    const next=board.querySelector('.nextbtn');
+    const whyb=board.querySelector('.whybtn');
+    const prog=board.querySelector('.prog>i');
+    let cur=-1, timer=null, audio=null;
+    const show=(n)=>{
+      cur=n;
+      frames.forEach((f,k)=>f.classList.toggle('on',k===n));
+      if(empty) empty.style.display = n<0?'':'none';
+      dots.forEach((d,k)=>d.classList.toggle('on',k<=n));
+      if(prog) prog.style.width = ((n+1)/frames.length*100)+'%';
+      if(next){
+        if(n>=frames.length-1){ next.disabled=true; next.textContent='خلصنا الجزء ده ✅'; }
+        else { next.disabled=false; next.textContent='الخطوة اللي بعدها 👇'; }
+      }
+      if(whyb){ const box=frames[n>=0?n:0] && frames[n>=0?n:0].querySelector('.why .box'); whyb.style.display = box?'':'none'; if(box) box.classList.remove('on'); whyb.textContent='مش فاهم الخطوة دي 🤔'; }
+    };
+    if(next) next.onclick=()=>{ if(cur<frames.length-1) show(cur+1); };
+    if(whyb) whyb.onclick=()=>{
+      const f=frames[cur>=0?cur:0];
+      const box=f && f.querySelector('.why .box');
+      if(box){ box.classList.toggle('on'); whyb.textContent = box.classList.contains('on')?'فهمتها ✅ اخفي الشرح':'مش فاهم الخطوة دي 🤔'; }
+    };
+    if(play) play.onclick=()=>{
+      if(timer){
         clearInterval(timer); timer=null;
-        if(audio){ audio.pause(); }
-        btn.textContent='▶️ اشرحهولي زي الفيديو'; btn.classList.remove('playing');
+        if(audio){ audio.pause(); audio=null; }
+        play.textContent='▶️ ابدأ الشرح'; play.classList.remove('playing');
         return;
       }
-      btn.textContent='⏸️ وقّف الشرح'; btn.classList.add('playing');
-      audio = new Audio(btn.dataset.audio);
-      audio.play().catch(()=>{ audio=null; }); // no clip yet: silent auto-play
-      const tick = ()=>{
-        const hidden = steps.find(s=>!s.classList.contains('on'));
-        if(!hidden){ clearInterval(timer); timer=null; btn.textContent='▶️ اسمعها تاني'; btn.classList.remove('playing'); if(next) update_next(next, board); setProg(board); return; }
-        hidden.classList.add('on');
-        hidden.scrollIntoView({behavior:'smooth',block:'center'});
-        if(next) update_next(next, board);
-        setProg(board);
+      play.textContent='⏸️ وقّف الشرح'; play.classList.add('playing');
+      audio=new Audio(play.dataset.audio); audio.play().catch(()=>{ audio=null; });
+      if(cur>=frames.length-1) show(-1);
+      const tick=()=>{
+        if(cur>=frames.length-1){
+          clearInterval(timer); timer=null;
+          if(audio){ audio.pause(); audio=null; }
+          play.textContent='▶️ اسمعها تاني'; play.classList.remove('playing');
+          return;
+        }
+        show(cur+1);
+        board.scrollIntoView({behavior:'smooth',block:'center'});
       };
+      timer=setInterval(tick,2600);
       tick();
-      timer = setInterval(tick, 2600);
     };
+    show(-1);
   });
   document.querySelectorAll('.mstop').forEach(b=>{
     b.onclick = ()=>{ if(_mt){clearInterval(_mt); _mt=null;} if(_ma){_ma.pause(); _ma=null;} const t=document.querySelector('.mbar .mtitle'); if(t) t.textContent='⏸️ الشرح واقف — دوس «الدرس اللي بعده» أو ارجع وشغّل من أي درس'; b.disabled=true; };
@@ -346,22 +403,23 @@ function wire(){
     const playBoard=(i)=>{
       if(i>=boards.length){ const t=document.querySelector('.mbar .mtitle'); if(t) t.textContent='✅ خلص الدرس ده — دوس «الدرس اللي بعده» ▶️'; return; }
       boards[i].scrollIntoView({behavior:'smooth',block:'start'});
-      const steps=[...boards[i].querySelectorAll('.step')];
+      const frames=[...boards[i].querySelectorAll('.frame')];
+      const empty=boards[i].querySelector('.empty');
+      const dots=[...boards[i].querySelectorAll('.dots i')];
+      const prog=boards[i].querySelector('.prog>i');
+      let cur=-1;
       _ma=new Audio('audio/'+_SID+'-l'+_IDX+'-b'+i+'.ogg'); _ma.play().catch(()=>{_ma=null;});
       _mt=setInterval(()=>{
-        const hidden=steps.find(s=>!s.classList.contains('on'));
-        if(!hidden){ clearInterval(_mt); _mt=null; if(_ma){_ma.pause(); _ma=null;} playBoard(i+1); return; }
-        hidden.classList.add('on');
-        setProg(boards[i]);
+        cur++;
+        if(cur>=frames.length){ clearInterval(_mt); _mt=null; if(_ma){_ma.pause(); _ma=null;} playBoard(i+1); return; }
+        frames.forEach((f,k)=>f.classList.toggle('on',k===cur));
+        if(empty) empty.style.display='none';
+        dots.forEach((d,k)=>d.classList.toggle('on',k<=cur));
+        if(prog) prog.style.width=((cur+1)/frames.length*100)+'%';
       }, 2600);
     };
     setTimeout(()=>playBoard(0), 900);
   }
-}
-function update_next(btn, board){
-  const steps = board.querySelectorAll('.step');
-  const visible = board.querySelectorAll('.step.on').length;
-  if(visible >= steps.length){ btn.disabled = true; btn.textContent = 'خلصنا الجزء ده ✅'; }
 }
 
 window.addEventListener('hashchange', render);

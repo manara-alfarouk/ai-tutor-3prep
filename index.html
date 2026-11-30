@@ -338,7 +338,6 @@ function wire(){
       timer = setInterval(tick, 2600);
     };
   });
-}
   document.querySelectorAll('.mstop').forEach(b=>{
     b.onclick = ()=>{ if(_mt){clearInterval(_mt); _mt=null;} if(_ma){_ma.pause(); _ma=null;} const t=document.querySelector('.mbar .mtitle'); if(t) t.textContent='⏸️ الشرح واقف — دوس «الدرس اللي بعده» أو ارجع وشغّل من أي درس'; b.disabled=true; };
   });

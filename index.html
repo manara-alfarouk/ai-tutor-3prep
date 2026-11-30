@@ -31,16 +31,14 @@ header.top p{opacity:.92;font-size:14px;margin-top:4px}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--pri);font-weight:800;font-size:14px;text-decoration:none;margin:16px 0 4px;cursor:pointer;background:none;border:none;font-family:inherit}
 .unit{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:14px;overflow:hidden}
 .unit>h3{background:#efeaff;color:var(--pri-d);padding:12px 16px;font-size:15.5px;font-weight:800}
-.lesson{display:flex;align-items:center;gap:10px;padding:13px 16px;border-top:1px solid var(--line);font-size:14.5px;font-weight:600}
+.lesson{display:flex;align-items:center;gap:10px;padding:13px 16px;border-top:1px solid var(--line);font-size:14.5px;font-weight:600;cursor:pointer}
 .lesson:first-of-type{border-top:none}
 .lesson .num{width:26px;height:26px;border-radius:8px;background:#f0edfb;color:var(--pri-d);font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .lesson .st{margin-inline-start:auto;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;flex-shrink:0}
 .st.ready{background:#dcf5e9;color:var(--green)}
 .st.soon{background:#f1effa;color:var(--muted)}
-.lesson.ready{cursor:pointer}
 .lesson.ready:hover{background:#faf9ff}
 .soonbox{padding:2px 16px 14px;color:var(--muted);font-size:12.5px}
-/* board */
 .hero{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
 .hero h2{font-size:22px;font-weight:900}
 .hero p{color:var(--muted);font-size:13.5px;margin-top:4px}
@@ -58,8 +56,8 @@ sup{font-size:.68em}
 .why .box.on{display:block}
 .nextbtn{display:block;width:100%;margin-top:14px;background:var(--pri);color:#fff;border:none;border-radius:14px;padding:13px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
 .nextbtn:disabled{background:#3a5a4c;color:#9fc4b2;cursor:default}
-.lawrow{background:rgba(255,255,255,.06);border-radius:14px;padding:12px 14px;margin-top:10px}
-.lawrow .lt{color:var(--chalk);font-weight:800;font-size:14px}
+.playbtn{display:block;width:100%;margin-top:12px;background:var(--amber);color:#4a3400;border:none;border-radius:14px;padding:12px;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+.playbtn.playing{background:#ffd071}
 .practice{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px}
 .practice h3{color:var(--pri-d);font-size:17px;font-weight:800}
 .q{background:#faf9ff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14.5px}
@@ -70,69 +68,96 @@ sup{font-size:.68em}
 .q>button{margin-top:8px;background:#efeaff;color:var(--pri-d);border:none;border-radius:10px;padding:6px 14px;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
 .donechip{display:inline-block;background:#dcf5e9;color:var(--green);border-radius:999px;padding:4px 14px;font-size:12.5px;font-weight:800;margin-top:10px}
+.src{display:inline-block;background:#efe9ff;color:var(--pri-d);border-radius:999px;padding:3px 12px;font-size:11.5px;font-weight:800;margin-top:8px}
+.teacher{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.teacher .face{width:52px;height:52px;border-radius:50%;background:#ffd9a8;position:relative;flex-shrink:0;animation:bob 2.2s infinite ease-in-out;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.teacher .face::before{content:'';position:absolute;top:19px;left:14px;width:6px;height:7px;border-radius:50%;background:#3a2c1a;box-shadow:17px 0 #3a2c1a;animation:blink 4s infinite}
+.teacher .face::after{content:'';position:absolute;bottom:11px;left:50%;transform:translateX(-50%);width:17px;height:9px;border-bottom:3px solid #7a4a21;border-radius:50%}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.15)}}
+.teacher .say{background:#fff;color:#123a2c;border-radius:12px;padding:5px 12px;font-size:12.5px;font-weight:800;position:relative}
+.teacher .say::before{content:'';position:absolute;right:-6px;top:50%;transform:translateY(-50%);border:6px solid transparent;border-right:none;border-left-color:#fff;border-left-width:8px}
+.prog{height:6px;background:rgba(255,255,255,.15);border-radius:99px;margin-top:12px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--amber);width:0;transition:width .45s}
+.step .ord{display:inline-block;background:var(--amber);color:#4a3400;border-radius:8px;padding:1px 10px;font-weight:800;font-size:12px;margin-inline-end:6px}
+.why .box::before{content:'🧑‍🏫 بص يا بطل، ';font-weight:800}
+.vocab{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.vocab span{background:rgba(255,255,255,.08);border-radius:10px;padding:6px 10px;font-size:13px}
+.vocab b{color:var(--chalk)}
+table.t{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+table.t td,table.t th{border:1px solid rgba(255,255,255,.25);padding:6px 8px;text-align:center}
+table.t th{color:var(--chalk)}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<script src="data-math-a.js"></script>
+<script src="data-math-b.js"></script>
+<script src="data-science.js"></script>
+<script src="data-social.js"></script>
+<script src="data-arabic.js"></script>
+<script src="data-english.js"></script>
 <script>
 const $ = s => document.querySelector(s);
+window.TUTOR = window.TUTOR || {};
 
 const SUBJECTS = [
  {id:'math', name:'الرياضيات', icon:'📐', desc:'٢٨ درس — الترم الأول', units:[
-   {name:'دروس الترم الأول (من فهرس الكتاب)', lessons:[
-     'قوى القوى','واجب على قوى القوى','المعادلات الأسية','واجب على المعادلات الأسية',
-     'الدالة التربيعية','واجب على الدالة التربيعية','مجموعة الأصفار الحقيقية لدوال كثيرات الحدود','واجب على مجموعة الأصفار الحقيقية',
-     'دوال الكسور الجبرية النسبية','واجب على دوال الكسور الجبرية النسبية','المجال المشترك وتساوي دوال الكسور الجبرية النسبية',
-     'جمع وطرح الكسور الجبرية النسبية','واجب على جمع وطرح الكسور الجبرية النسبية','ضرب وقسمة الكسور الجبرية النسبية','واجب على ضرب وقسمة الكسور الجبرية النسبية',
-     'ثنائية المضلعات','واجب على ثنائية المضلعات','تشابه المضلعات','واجب على تشابه المثلثات','التمدد','واجب على التمدد',
-     'النسب المثلثية للزاوية الحادة','واجب على النسب المثلثية','النسب المثلثية لبعض الزوايا الخاصة','واجب على النسب المثلثية لبعض الزوايا الخاصة',
-     'ميل الخط المستقيم','معادلة الخط المستقيم','مقاييس التشتت'
-   ], ready:[0]}
- ]},
- {id:'arabic', name:'اللغة العربية', icon:'📖', desc:'الوحدتان ١ و٢ من الفهرس', units:[
-   {name:'الوحدة الأولى: قيم تضيء شبابنا', lessons:[
-     'نص استماع: آداب التعامل مع الوالدين',
-     'نص قراءة: أغلى من الذهب (+ نحو: اسم الفاعل، إملاء: الألف اللينة، تعبير: كتابة نص إقناعي)',
-     'نص قراءة: الصداقة — د. شوقي ضيف (+ نحو: اسم المفعول، تطبيقات الألف اللينة)',
-     'نص شعري: تحية للشباب — أمير الشعراء أحمد شوقي'
-   ], ready:[]},
-   {name:'الوحدة الثانية: نحو تفكير سليم', lessons:[
-     'نص استماع: ثمرة القراءة',
-     'نص قراءة: أفضل النعم (+ نحو: صيغ المبالغة، إملاء: الهمزة في بداية الكلمة ووسطها، تعبير: كتابة تقرير صحفي)'
-   ], ready:[]}
- ], tail:'باقي وحدات الفهرس لسه موصلتش — ابعت صورتها وتتضاف.'},
+   {name:'الجبر — دروس الترم الأول', range:[0,14]},
+   {name:'الهندسة والإحصاء', range:[15,27]}
+ ],
+ lessons:['قوى القوى','واجب على قوى القوى','المعادلات الأسية','واجب على المعادلات الأسية',
+   'الدالة التربيعية','واجب على الدالة التربيعية','مجموعة الأصفار الحقيقية لدوال كثيرات الحدود','واجب على مجموعة الأصفار الحقيقية',
+   'دوال الكسور الجبرية النسبية','واجب على دوال الكسور الجبرية النسبية','المجال المشترك وتساوي دوال الكسور الجبرية النسبية',
+   'جمع وطرح الكسور الجبرية النسبية','واجب على جمع وطرح الكسور الجبرية النسبية','ضرب وقسمة الكسور الجبرية النسبية','واجب على ضرب وقسمة الكسور الجبرية النسبية',
+   'ثنائية المضلعات','واجب على ثنائية المضلعات','تشابه المضلعات','واجب على تشابه المثلثات','التمدد','واجب على التمدد',
+   'النسب المثلثية للزاوية الحادة','واجب على النسب المثلثية','النسب المثلثية لبعض الزوايا الخاصة','واجب على النسب المثلثية لبعض الزوايا الخاصة',
+   'ميل الخط المستقيم','معادلة الخط المستقيم','مقاييس التشتت']},
+ {id:'arabic', name:'اللغة العربية', icon:'📖', desc:'٣ وحدات + النحو', units:[
+   {name:'الوحدة الأولى: قيم تضيء شبابنا', range:[0,3]},
+   {name:'الوحدة الثانية: نحو تفكير سليم', range:[4,7]},
+   {name:'الوحدة الثالثة: أنا والمستقبل', range:[8,11]},
+   {name:'القواعد النحوية والإملائية', range:[12,17]}
+ ],
+ lessons:['نص استماع: آداب التعامل مع الوالدين','نص قراءة: أغلى من الذهب','نص قراءة: الصداقة — د. شوقي ضيف','نص شعري: تحية للشباب — أحمد شوقي',
+   'نص استماع: ثمرة القراءة','نص قراءة: أفضل النعم','نص قراءة: خير جليس','نص شعري: تاج الفضائل',
+   'نص استماع: بناء المستقبل في عصر الآلة','نص قراءة: حرفتك بين يديك','نص قراءة: مستقبل مصر في الزراعة','نص شعري: اصنع بيدك مجدك',
+   'نحو: اسم الفاعل','نحو: اسم المفعول','نحو: صيغ المبالغة','إملاء: الألف اللينة','إملاء: الهمزة في بداية الكلمة ووسطها','تعبير: كتابة نص إقناعي وتقرير صحفي']},
  {id:'science', name:'العلوم', icon:'🧪', desc:'٤ وحدات — الترم الأول', units:[
-   {name:'الوحدة ١: التفاعلات الكيميائية وآثارها البيئية', lessons:['أنواع التفاعلات الكيميائية','الاحتراق والتلوث البيئي','التسخين ومخاطره'], ready:[]},
-   {name:'الوحدة ٢: الكهربية والمغناطيسية', lessons:['التيار الكهربي','الدوائر الكهربية','القوى الكهربية والمغناطيسية'], ready:[]},
-   {name:'الوحدة ٣: تنوع الصفات في الكائنات الحية', lessons:['الوراثة','الانتخاب الطبيعي والاصطناعي'], ready:[]},
-   {name:'الوحدة ٤: تاريخ كوكب الأرض', lessons:['السجل الأحفوري','الزمن الجيولوجي'], ready:[]}
- ]},
+   {name:'الوحدة ١: التفاعلات الكيميائية وآثارها البيئية', range:[0,2]},
+   {name:'الوحدة ٢: الكهربية والمغناطيسية', range:[3,5]},
+   {name:'الوحدة ٣: تنوع الصفات في الكائنات الحية', range:[6,7]},
+   {name:'الوحدة ٤: تاريخ كوكب الأرض', range:[8,9]}
+ ],
+ lessons:['أنواع التفاعلات الكيميائية','الاحتراق والتلوث البيئي','التسخين ومخاطره','التيار الكهربي','الدوائر الكهربية','القوى الكهربية والمغناطيسية','الوراثة','الانتخاب الطبيعي والاصطناعي','السجل الأحفوري','الزمن الجيولوجي']},
  {id:'social', name:'الدراسات الاجتماعية', icon:'🌍', desc:'٤ وحدات — الترم الأول', units:[
-   {name:'الوحدة الأولى: الملامح الطبيعية والحضارية لقارات العالم الجديد', lessons:['موقع ومظاهر سطح قارات العالم الجديد','الحضارات القديمة في الأمريكيتين','الكشوف الجغرافية لقارات العالم الجديد'], ready:[]},
-   {name:'الوحدة الثانية: مصر في عصر محمد علي وخلفائه', lessons:['تولي محمد علي حكم مصر وتثبيت دعائم حكمه','محمد علي وبناء الدولة الحديثة في مصر','مصر في عصر خلفاء محمد علي'], ready:[]},
-   {name:'الوحدة الثالثة: النظم البيئية في قارات العالم الجديد', lessons:['النظم البيئية للغابات والحشائش في قارات العالم الجديد','النظم البيئية الصحراوية والمائية في قارات العالم الجديد','التغير المناخي وتأثيره على النُّظم البيئية'], ready:[]},
-   {name:'الوحدة الرابعة: الحركة الوطنية في مواجهة الاحتلال البريطاني', lessons:['الثورة العرابية وبداية الاحتلال البريطاني لمصر','كفاح الحركة الوطنية وبناء الوعي الوطني (مصطفى كامل ومحمد فريد)'], ready:[]}
- ]},
+   {name:'الوحدة الأولى: الملامح الطبيعية والحضارية لقارات العالم الجديد', range:[0,2]},
+   {name:'الوحدة الثانية: مصر في عصر محمد علي وخلفائه', range:[3,5]},
+   {name:'الوحدة الثالثة: النظم البيئية في قارات العالم الجديد', range:[6,8]},
+   {name:'الوحدة الرابعة: الحركة الوطنية في مواجهة الاحتلال البريطاني', range:[9,10]}
+ ],
+ lessons:['موقع ومظاهر سطح قارات العالم الجديد','الحضارات القديمة في الأمريكيتين','الكشوف الجغرافية لقارات العالم الجديد','تولي محمد علي حكم مصر وتثبيت دعائم حكمه','محمد علي وبناء الدولة الحديثة في مصر','مصر في عصر خلفاء محمد علي','النظم البيئية للغابات والحشائش في قارات العالم الجديد','النظم البيئية الصحراوية والمائية في قارات العالم الجديد','التغير المناخي وتأثيره على النُّظم البيئية','الثورة العرابية وبداية الاحتلال البريطاني لمصر','كفاح الحركة الوطنية وبناء الوعي الوطني (مصطفى كامل ومحمد فريد)']},
  {id:'english', name:'اللغة الإنجليزية', icon:'🔤', desc:'٦ وحدات + مراجعتان', units:[
-   {name:'الترم الأول', lessons:[
-     'Unit 1: Personal Identity','Unit 2: Communication with Family and Friends','Unit 3: Artificial Intelligence',
-     'Review 1 (Units 1–3)','Unit 4: Screen Time','Unit 5: Design Thinking','Unit 6: Why Do We Like Stories?','Review 2 (Units 4–6)'
-   ], ready:[]}
- ]}
+   {name:'الترم الأول', range:[0,7]}
+ ],
+ lessons:['Unit 1: Personal Identity','Unit 2: Communication with Family and Friends','Unit 3: Artificial Intelligence','Review 1 (Units 1–3)','Unit 4: Screen Time','Unit 5: Design Thinking','Unit 6: Why Do We Like Stories?','Review 2 (Units 4–6)']}
 ];
 
+function hasData(sid, idx){ return window.TUTOR[sid] && window.TUTOR[sid].lessons && window.TUTOR[sid].lessons[idx]; }
+
 function home(){
-  let cards = SUBJECTS.map(s=>`
+  let cards = SUBJECTS.map(s=>{
+    const n = s.lessons.filter((_,i)=>hasData(s.id,i)).length;
+    return `
     <a class="subj" href="#/s/${s.id}">
       <div class="ic">${s.icon}</div>
-      <div><h2>${s.name}</h2><small>${s.desc}</small></div>
+      <div><h2>${s.name}</h2><small>${s.desc} • ${n}/${s.lessons.length} درس جاهز</small></div>
       <div class="go">‹</div>
-    </a>`).join('');
+    </a>`;}).join('');
   return `
   <header class="top"><h1>المعلّم الذكي 🎓</h1><p>شرح منهج تالتة إعدادي خطوة بخطوة، بالتبسيط — ودوس على أي حتة مش واضحة تتبسّط أكتر</p>
   <span class="chip">الترم الأول 2026/2027</span></header>
   <div class="wrap">
-    <div class="note">📸 المنهج هنا متبني من صور فهارس كتبك. الشرح الكامل بيتضاف درس درس أول ما صور صفحاته توصل.</div>
     <div class="grid">${cards}</div>
   </div>`;
 }
@@ -140,270 +165,73 @@ function home(){
 function subject(id){
   const s = SUBJECTS.find(x=>x.id===id);
   if(!s) return home();
-  let units = s.units.map((u,ui)=>{
-    let rows = u.lessons.map((l,li)=>{
-      const ready = u.ready.includes(li);
-      const href = (s.id==='math' && li===0) ? `#/s/math/lesson/0` : null;
-      return `<div class="lesson ${ready?'ready':''}" ${href?`onclick="location.hash='${href}'"`:''}>
-        <span class="num">${li+1}</span><span>${l}</span>
-        <span class="st ${ready?'ready':'soon'}">${ready?'اتشرح ✅':'قريبًا'}</span>
+  let units = s.units.map(u=>{
+    let rows = '';
+    for(let i=u.range[0]; i<=u.range[1]; i++){
+      const ready = hasData(s.id, i);
+      rows += `<div class="lesson ${ready?'ready':''}" onclick="location.hash='#/s/${s.id}/lesson/${i}'">
+        <span class="num">${i+1}</span><span>${s.lessons[i]}</span>
+        <span class="st ${ready?'ready':'soon'}">${ready?'اتشرح ✅':'بيتجهز'}</span>
       </div>`;
-    }).join('');
-    return `<div class="unit"><h3>${u.name}</h3>${rows}<div class="soonbox">📸 عايز شرح درس؟ ابعت صورة صفحاته من الكتاب على واتساب وهيتشرح بنفس الطريقة.</div></div>`;
+    }
+    return `<div class="unit"><h3>${u.name}</h3>${rows}</div>`;
   }).join('');
   return `
   <header class="top"><h1>${s.icon} ${s.name}</h1><p>${s.desc}</p></header>
   <div class="wrap">
     <button class="back" onclick="location.hash='#/'">→ كل المواد</button>
     ${units}
-    ${s.tail?`<div class="note">${s.tail}</div>`:''}
   </div>`;
 }
 
-/* ---------- درس قوى القوى التفاعلي ---------- */
-function mathL1(){
+function escSteps(steps, ORD){ return steps.map((s,i)=>`
+  <div class="step ${i===0?'on':''}">${ORD&&steps.length>1?`<span class="ord">${ORD[i]||''}</span>`:''}${s.x}
+    ${s.why?`<div class="why"><button>مش فاهم الخطوة دي 🤔</button><div class="box">${s.why}</div></div>`:''}
+  </div>`).join(''); }
+
+function lessonView(sid, idx){
+  const s = SUBJECTS.find(x=>x.id===sid);
+  const d = hasData(sid, idx);
+  if(!s || !d){
+    return `<header class="top"><h1>${s? s.icon+' '+s.name : ''}</h1><p>${s? s.lessons[idx]||'' : ''}</p></header>
+    <div class="wrap"><button class="back" onclick="location.hash='#/s/${sid}'">→ ${s? s.name:'المواد'}</button>
+    <div class="note">شرح الدرس ده لسه بيتجهز دلوقتي — ارجع له كمان شوية 🙏</div></div>`;
+  }
+  const ORD=['أولًا','ثانيًا','ثالثًا','رابعًا','خامسًا','سادسًا','سابعًا','تامنًا','تاسعًا','عاشرًا','الحادية عشر','الثانية عشر'];
+  let boards = d.sections.map((sec,bi)=>`
+    <div class="board" id="b${bi}">
+      <div class="teacher"><div class="face"></div><div class="say">${sec.say||'يلا بينا نفهمها واحدة واحدة 👇'}</div></div>
+      <h3>${sec.h}</h3>
+      ${escSteps(sec.steps, sec.ord?ORD:null)}
+      <div class="prog"><i data-prog="b${bi}"></i></div>
+      ${sec.steps.length>1?`<button class="playbtn" data-board="b${bi}" data-audio="audio/${sid}-l${idx}-b${bi}.ogg">▶️ اشرحهولي زي الفيديو</button><button class="nextbtn" data-board="b${bi}">${sec.next||'الخطوة اللي بعدها 👇'}</button>`:''}
+    </div>`).join('');
+  let prac = (d.practice && d.practice.length) ? `
+    <div class="practice"><h3>✏️ ${d.practiceTitle||'جرب بنفسك'}</h3>
+    ${d.practice.map(p=>`<div class="q">${p.q}
+      <button>شوف ${p.long?'الحل':'الإجابة'}</button>
+      <div class="ans">${p.a}</div>
+    </div>`).join('')}
+    <div class="donechip">🎉 كده خلصت الدرس ده</div></div>` : '';
   return `
-  <header class="top"><h1>📐 قوى القوى</h1><p>الرياضيات — الدرس الأول • شرح خطوة بخطوة من صفحات كتابك (ص ١–٣)</p></header>
+  <header class="top"><h1>${s.icon} ${d.t}</h1><p>${s.name} • شرح خطوة بخطوة بالتبسيط</p></header>
   <div class="wrap">
-    <button class="back" onclick="location.hash='#/s/math'">→ الرياضيات</button>
-
-    <div class="hero">
-      <h2>يلا نفهم القوى من الأول خالص 💪</h2>
-      <p>هنمشي خطوة خطوة. أي حتة مش واضحة؟ دوس «مش فاهم الخطوة دي» وهتتبسّط أكتر.</p>
+    <button class="back" onclick="location.hash='#/s/${sid}'">→ ${s.name}</button>
+    <div class="hero"><h2>${d.hero||'يلا نفهم الدرس ده من الأول خالص 💪'}</h2>
+      <p>هنمشي خطوة خطوة. أي حتة مش واضحة؟ دوس «مش فاهم الخطوة دي» وهتتبسّط أكتر.</p><br>
+      <span class="src">${d.book?'📸 مبني على صور كتابك':'🌐 شرح مبسط لموضوعات المنهج — مش منقول حرفيًا من الكتاب'}</span>
     </div>
-
-    <div class="board" id="b1">
-      <h3>🟡 أول حاجة: يعني إيه قوة أصلاً؟</h3>
-      <div class="step on">القوة طريقة مختصرة نكتب بيها ضرب الرقم في نفسه كذا مرة:
-        <span class="math big">a<sup>n</sup></span>
-        <b>a</b> اسمها <b>الأساس</b>، و<b>n</b> اسمها <b>الأس</b> — يعني a مضروبة في نفسها n مرة.
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">خد مثال بأرقام: <span class="math">2<sup>3</sup></span> يعني 2 مضروبة في نفسها 3 مرات:
-          <span class="math">2 × 2 × 2 = 8</span>. يبقى الأس بيعدّ الرقم اتضرب في نفسه قد إيه، مش بيضربه في نفسه!
-          يعني <span class="math">2<sup>3</sup> ≠ 2 × 3</span> ❌</div>
-        </div>
-      </div>
-      <button class="nextbtn" data-board="b1">فهمت، كمّل 👇</button>
-    </div>
-
-    <div class="board" id="b2">
-      <h3>🟡 القوانين الستة (زي ما هي في كتابك بالظبط)</h3>
-      <div class="step on">
-        <b>القانون ١ — ضرب قوتين لهم نفس الأساس:</b> بنجمّع الأسس
-        <span class="math big">a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></span>
-        مثال الكتاب: <span class="math">2<sup>3</sup> × 2<sup>5</sup> = 2<sup>8</sup></span> و <span class="math">a<sup>2</sup> × a<sup>7</sup> = a<sup>9</sup></span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">ليه بنجمّع؟ <span class="math">2<sup>3</sup></span> يعني 2×2×2 (تلات مرات)، و<span class="math">2<sup>5</sup></span> يعني 2 مضروبة 5 مرات. لما نضربهم في بعض يبقى عندنا 2 مضروبة 3+5 = 8 مرات. بس كده! الأساس لازم يكون واحد عشان القانون يشتغل.</div>
-        </div>
-      </div>
-      <div class="step">
-        <b>القانون ٢ — قسمة قوتين لهم نفس الأساس:</b> بنطرح الأسس
-        <span class="math big">a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup></span>
-        مثال الكتاب: <span class="math">2<sup>10</sup> ÷ 2<sup>8</sup> = 2<sup>2</sup> = 4</span> و <span class="math">a<sup>7</sup> ÷ a<sup>3</sup> = a<sup>4</sup></span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">القسمة عكس الضرب. فوق عندك 10 نسخ من الـ 2، وتحت 8 نسخ، كل واحدة فوق بتطير مع واحدة تحت، يفضل 2×2 بس. عشان كده بنطرح الأسس: 10 − 8 = 2.</div>
-        </div>
-      </div>
-      <div class="step">
-        <b>القانون ٣ — قوة حاصل ضرب:</b> القوة بتتوزع على الاتنين
-        <span class="math big">(a × b)<sup>m</sup> = a<sup>m</sup> × b<sup>m</sup></span>
-        مثال الكتاب: <span class="math">(2a)<sup>3</sup> = 2<sup>3</sup> × a<sup>3</sup> = 8a<sup>3</sup></span> و <span class="math">(ab)<sup>2</sup> = a<sup>2</sup>b<sup>2</sup></span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box"><span class="math">(2a)<sup>3</sup></span> يعني (2a)×(2a)×(2a). رتّبهم: الـ 2 تلات مرات والـ a تلات مرات = <span class="math">2<sup>3</sup>a<sup>3</sup> = 8a<sup>3</sup></span>. كل واحد جوا القوس بياخد القوة.</div>
-        </div>
-      </div>
-      <div class="step">
-        <b>القانون ٤ — قوة حاصل قسمة:</b> برضه القوة بتتوزع على البسط والمقام
-        <span class="math big">(a ÷ b)<sup>m</sup> = a<sup>m</sup> ÷ b<sup>m</sup></span>
-        مثال الكتاب: <span class="math">(a ÷ 3)<sup>2</sup> = a<sup>2</sup> ÷ 9</span> و <span class="math">(a ÷ b)<sup>3</sup> = a<sup>3</sup> ÷ b<sup>3</sup></span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">نفس فكرة قانون الضرب بالظبط، بس مع كسر: القوة تتكتب فوق على البسط وتحت على المقام. <span class="math">(a÷3)<sup>2</sup></span> يعني (a÷3)×(a÷3) = a²÷9.</div>
-        </div>
-      </div>
-      <div class="step">
-        <b>القانون ٥ — الأس السالب:</b> بيقلب العدد (بيوديه المقام)
-        <span class="math big">a<sup>−n</sup> = 1 ÷ a<sup>n</sup></span>
-        مثال الكتاب: <span class="math">2<sup>−3</sup> = 1 ÷ 2<sup>3</sup> = 1 ÷ 8</span> و <span class="math">a<sup>−5</sup> = 1 ÷ a<sup>5</sup></span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">السالب مش معناه إن الناتج سالب! معناه «اقلب الكسر». لو الأس سالب في البسط، انزله المقام وشيل السالب. ولو سالب في المقام، اطلعه البسط وشيل السالب. دي أشهر غلطة في الامتحان ⚠️</div>
-        </div>
-      </div>
-      <div class="step">
-        <b>القانون ٦ — أي عدد أس صفر = ١</b>
-        <span class="math big">a<sup>0</sup> = 1</span>
-        وبص على الفرق المهم اللي الكتاب بيقولك لاحظه:
-        <span class="math big">3<sup>0</sup> = 1 ، (5a)<sup>0</sup> = 1 ، لكن 3a<sup>0</sup> = 3 ، (3a)<sup>0</sup> = 1</span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">القوس هو اللي بيحدد القوة بتاعت مين. في <span class="math">3a<sup>0</sup></span> الصفر على الـ a بس، فالـ a⁰ = 1 والـ 3 واقعة بره: 3 × 1 = 3. لكن في <span class="math">(3a)<sup>0</sup></span> القوس كله مرفوع لصفر فيبقى كله = 1.</div>
-        </div>
-      </div>
-      <button class="nextbtn" data-board="b2">ورّيني القانون اللي بعده 👇</button>
-    </div>
-
-    <div class="board" id="b3">
-      <h3>🟡 قانون زيادة بييجي في التدريب: قوة القوة</h3>
-      <div class="step on">لما قوة تترفع لقوة تانية، الأسس <b>بتتضرب</b> في بعض:
-        <span class="math big">(a<sup>m</sup>)<sup>n</sup> = a<sup>m×n</sup></span>
-        مثال: <span class="math">(2<sup>2</sup>)<sup>5</sup> = 2<sup>10</sup></span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box"><span class="math">(2<sup>2</sup>)<sup>5</sup></span> يعني 2² مضروبة في نفسها 5 مرات. كل 2² فيها نسختين، يبقى 5 × 2 = 10 نسخ. عشان كده بنضرب الأسس مش بنجمّعهم. افتكر: ضرب القوى → جمع الأسس، قوة لقوة → ضرب الأسس.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="board" id="b4">
-      <h3>🟡 أمثلة من كتابك محلولة خطوة خطوة</h3>
-      <div class="step on">
-        <b>مثال ٢ (١):</b> اختصر لأبسط صورة
-        <span class="math big">(2<sup>11</sup>)<sup>2</sup> × 2<sup>3</sup> ÷ [(2<sup>6</sup>)<sup>3</sup> × 2<sup>4</sup>]</span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">أول خطوة: شيل الأقواس بقانون قوة القوة (اضرب الأسس).</div>
-        </div>
-      </div>
-      <div class="step">نضرب الأسس جوا الأقواس:
-        <span class="math big">= 2<sup>22</sup> × 2<sup>3</sup> ÷ (2<sup>18</sup> × 2<sup>4</sup>)</span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">(2¹¹)² → 11×2 = 22. و(2⁶)³ → 6×3 = 18. باقي المسألة زي ما هي.</div>
-        </div>
-      </div>
-      <div class="step">نجمّع الأسس في البسط وفي المقام (قانون ١):
-        <span class="math big">= 2<sup>25</sup> ÷ 2<sup>22</sup></span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">فوق: 22+3 = 25. تحت: 18+4 = 22.</div>
-        </div>
-      </div>
-      <div class="step">نطرح الأسس (قانون ٢):
-        <span class="math big">= 2<sup>3</sup> = 8 ✅</span>
-      </div>
-      <button class="nextbtn" data-board="b4">الخطوة اللي بعدها 👇</button>
-    </div>
-
-    <div class="board" id="b5">
-      <h3>🟡 مثال ٢ (٢): نفس الفكرة بس بالرموز</h3>
-      <div class="step on">
-        <span class="math big">(x<sup>2</sup>)<sup>−3</sup> × (x<sup>−1</sup>)<sup>2</sup> ÷ (x<sup>−3</sup> × x<sup>−4</sup>)</span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">بلاش تخاف من الأسس السالبة، هي نفس القوانين بالظبط. امشِ بنفس الترتيب: اضرب أسس الأقواس الأول.</div>
-        </div>
-      </div>
-      <div class="step">نضرب أسس الأقواس:
-        <span class="math big">= x<sup>−6</sup> × x<sup>−2</sup> ÷ (x<sup>−3</sup> × x<sup>−4</sup>)</span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">2 × (−3) = −6، و (−1) × 2 = −2. الإشارة السالبة بتتضرب عادي زي الأرقام.</div>
-        </div>
-      </div>
-      <div class="step">نجمّع في البسط وفي المقام:
-        <span class="math big">= x<sup>−8</sup> ÷ x<sup>−7</sup></span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">فوق: (−6)+(−2) = −8. تحت: (−3)+(−4) = −7. الجمع مع الإشارات السالبة عادي.</div>
-        </div>
-      </div>
-      <div class="step">نطرح: −8 − (−7) = −1
-        <span class="math big">= x<sup>−1</sup> = 1 ÷ x ✅</span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">سالب ناقص سالب يعني سالب زائد: −8 + 7 = −1. وبعدين قانون ٥: الأس السالب بيودي x المقام.</div>
-        </div>
-      </div>
-      <button class="nextbtn" data-board="b5">الخطوة اللي بعدها 👇</button>
-    </div>
-
-    <div class="board" id="b6">
-      <h3>🟡 مثال ٣ (١): لما الأساسات مختلفة</h3>
-      <div class="step on">
-        <span class="math big">4<sup>x+2</sup> × 9<sup>3+x</sup> ÷ 6<sup>2x+3</sup></span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">القوانين بتمشي بس لما الأساس واحد. فأول فكرة: نوحّد الأساسات. 4 = 2²، 9 = 3²، 6 = 2×3. حوّل كل حاجة لـ 2 و 3.</div>
-        </div>
-      </div>
-      <div class="step">نوحّد الأساسات:
-        <span class="math big">= 2<sup>2x+4</sup> × 3<sup>6+2x</sup> ÷ (2<sup>2x+3</sup> × 3<sup>2x+3</sup>)</span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">4^(x+2) = (2²)^(x+2) = 2^(2x+4) بقانون قوة القوة. و9^(3+x) = (3²)^(3+x) = 3^(6+2x). و6^(2x+3) = (2×3)^(2x+3) = 2^(2x+3) × 3^(2x+3) بقانون ٣.</div>
-        </div>
-      </div>
-      <div class="step">نطرح أسس كل أساس لوحده:
-        <span class="math big">= 2<sup>(2x+4)−(2x+3)</sup> × 3<sup>(6+2x)−(2x+3)</sup></span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">الـ 2 بتتقسم على الـ 2 والـ 3 على الـ 3. شيل الأقواس: فوق 2x+4−2x−3 = 1، وللتلاتة 6+2x−2x−3 = 3. لاحظ إن الـ x طارت خالص!</div>
-        </div>
-      </div>
-      <div class="step">
-        <span class="math big">= 2<sup>1</sup> × 3<sup>3</sup> = 2 × 27 = 54 ✅</span>
-      </div>
-      <button class="nextbtn" data-board="b6">الخطوة اللي بعدها 👇</button>
-    </div>
-
-    <div class="board" id="b7">
-      <h3>🟡 مثال ٣ (٢): مع الجذور والإشارات</h3>
-      <div class="step on">
-        <span class="math big">[(√5)<sup>3</sup>]<sup>2</sup> × √5 ÷ (−√5)<sup>5</sup></span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">الجذر التربيعي هنا هو الأساس، يعني تعامل مع √5 كأنها a عادية. وخد بالك من السالب اللي جوا القوس في المقام.</div>
-        </div>
-      </div>
-      <div class="step">نضرب أسس القوس:
-        <span class="math big">= (√5)<sup>6</sup> × √5 ÷ [−(√5)<sup>5</sup>]</span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">3×2 = 6. والـ (−√5)⁵: الأس 5 فردي، فالإشارة السالبة بتفضل موجودة في الناتج، عشان كده الكتاب كتبها −(√5)⁵.</div>
-        </div>
-      </div>
-      <div class="step">نجمّع في البسط ونقسم:
-        <span class="math big">= −(√5)<sup>7</sup> ÷ (√5)<sup>5</sup> = −(√5)<sup>2</sup></span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">البسط: 6+1 = 7. قسمة: 7−5 = 2. والإشارة السالبة نازلة زي ما هي.</div>
-        </div>
-      </div>
-      <div class="step">و (√5)² = 5:
-        <span class="math big">= −5 ✅</span>
-        <div class="why"><button>مش فاهم الخطوة دي 🤔</button>
-          <div class="box">الجذر التربيعي بيلغي التربيع: √5 × √5 = 5. يبقى الناتج −5 بالسالب.</div>
-        </div>
-      </div>
-      <button class="nextbtn" data-board="b7">الخطوة اللي بعدها 👇</button>
-    </div>
-
-    <div class="practice">
-      <h3>✏️ جرب بنفسك (تدريب ١ من الكتاب)</h3>
-      <div class="q"><span class="math">(2<sup>2</sup>)<sup>5</sup> = 2<sup>?</sup></span>
-        <button>شوف الإجابة</button>
-        <div class="ans">قوة لقوة: اضرب الأسس. 2×5 = 10 ← <span class="math">2<sup>10</sup></span></div>
-      </div>
-      <div class="q"><span class="math">(3<sup>2</sup>)<sup>2x+4</sup> = 3<sup>?</sup></span>
-        <button>شوف الإجابة</button>
-        <div class="ans">اضرب 2 × (2x+4) = 4x+8 ← <span class="math">3<sup>4x+8</sup></span></div>
-      </div>
-      <div class="q"><span class="math">27<sup>x</sup> = 3<sup>?</sup></span>
-        <button>شوف الإجابة</button>
-        <div class="ans">27 = 3³، يبقى (3³)^x ← <span class="math">3<sup>3x</sup></span></div>
-      </div>
-      <div class="q"><span class="math">8<sup>x+5</sup> = 2<sup>?</sup></span>
-        <button>شوف الإجابة</button>
-        <div class="ans">8 = 2³، يبقى (2³)^(x+5)، ونضرب: 3 × (x+5) = 3x+15 ← <span class="math">2<sup>3x+15</sup></span></div>
-      </div>
-    </div>
-
-    <div class="practice">
-      <h3>✏️ حاول بنفسك ٢ (من الكتاب)</h3>
-      <div class="q">اختصر: <span class="math">(5<sup>3</sup>)<sup>4</sup> × 5<sup>4</sup> ÷ 5<sup>8</sup></span>
-        <button>شوف الحل</button>
-        <div class="ans">(5³)⁴ = 5¹². البسط: 5¹² × 5⁴ = 5¹⁶. قسمة: 16 − 8 = 8 ← <span class="math">5<sup>8</sup></span></div>
-      </div>
-      <div class="q">اختصر: <span class="math">a<sup>6</sup> × (a<sup>−1</sup>)<sup>4</sup> ÷ [(a<sup>2</sup>)<sup>3</sup> × (a<sup>−5</sup>)<sup>2</sup>]</span>
-        <button>شوف الحل</button>
-        <div class="ans">البسط: a⁶ × a⁻⁴ = a². المقام: a⁶ × a⁻¹⁰ = a⁻⁴. القسمة: 2 − (−4) = 6 ← <span class="math">a<sup>6</sup></span></div>
-      </div>
-      <div class="donechip">🎉 كده خلصت أول درس — قوى القوى تمام</div>
-    </div>
-
-    <div class="note">📸 الدرس اللي بعده «واجب على قوى القوى». ابعت صورة صفحاته على واتساب وهيتشرح هنا بنفس الطريقة.</div>
-    <footer>المعلّم الذكي — اتبنى على منهجك من صور كتبك</footer>
+    ${boards}
+    ${prac}
+    <footer>المعلّم الذكي — تالتة إعدادي، الترم الأول</footer>
   </div>`;
 }
 
 function render(){
   const h = location.hash || '#/';
   let html;
-  if(h.startsWith('#/s/math/lesson/0')) html = mathL1();
+  const m = h.match(/^#\/s\/(\w+)\/lesson\/(\d+)/);
+  if(m) html = lessonView(m[1], +m[2]);
   else if(h.startsWith('#/s/')) html = subject(h.split('/')[2]);
   else html = home();
   $('#app').innerHTML = html;
@@ -425,15 +253,53 @@ function wire(){
       const visible = board.querySelectorAll('.step.on').length;
       if(visible >= steps.length){ btn.disabled = true; btn.textContent = 'خلصنا الجزء ده ✅'; }
     };
-    if(steps.length<=1){ btn.style.display='none'; }
     btn.onclick = ()=>{
       for(let i=0;i<steps.length;i++){
         if(!steps[i].classList.contains('on')){ steps[i].classList.add('on'); steps[i].scrollIntoView({behavior:'smooth',block:'center'}); break; }
       }
-      update();
+      update(); setProg(board);
     };
     update();
   });
+  function setProg(board){
+    const p = board.querySelector('.prog>i'); if(!p) return;
+    const steps = board.querySelectorAll('.step');
+    const on = board.querySelectorAll('.step.on').length;
+    p.style.width = (on/steps.length*100)+'%';
+  }
+  document.querySelectorAll('.board').forEach(setProg);
+  document.querySelectorAll('.playbtn').forEach(btn=>{
+    const board = document.getElementById(btn.dataset.board);
+    const steps = [...board.querySelectorAll('.step')];
+    const next = board.querySelector('.nextbtn');
+    let timer = null, audio = null;
+    btn.onclick = ()=>{
+      if(timer){ // stop
+        clearInterval(timer); timer=null;
+        if(audio){ audio.pause(); }
+        btn.textContent='▶️ اشرحهولي زي الفيديو'; btn.classList.remove('playing');
+        return;
+      }
+      btn.textContent='⏸️ وقّف الشرح'; btn.classList.add('playing');
+      audio = new Audio(btn.dataset.audio);
+      audio.play().catch(()=>{ audio=null; }); // no clip yet: silent auto-play
+      const tick = ()=>{
+        const hidden = steps.find(s=>!s.classList.contains('on'));
+        if(!hidden){ clearInterval(timer); timer=null; btn.textContent='▶️ اسمعها تاني'; btn.classList.remove('playing'); if(next) update_next(next, board); setProg(board); return; }
+        hidden.classList.add('on');
+        hidden.scrollIntoView({behavior:'smooth',block:'center'});
+        if(next) update_next(next, board);
+        setProg(board);
+      };
+      tick();
+      timer = setInterval(tick, 2600);
+    };
+  });
+}
+function update_next(btn, board){
+  const steps = board.querySelectorAll('.step');
+  const visible = board.querySelectorAll('.step.on').length;
+  if(visible >= steps.length){ btn.disabled = true; btn.textContent = 'خلصنا الجزء ده ✅'; }
 }
 
 window.addEventListener('hashchange', render);

@@ -86,6 +86,21 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
 .vocab b{color:var(--chalk)}
 table.t{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
 table.t td,table.t th{border:1px solid rgba(255,255,255,.25);padding:6px 8px;text-align:center}
+.playall{display:block;width:100%;margin-top:12px;background:linear-gradient(135deg,#6c4cf1,#9b6cf3);color:#fff;border:none;border-radius:16px;padding:14px;font-family:inherit;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(108,76,241,.25)}
+.curr{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-top:16px;overflow:hidden}
+.currtoggle{display:flex;align-items:center;gap:8px;width:100%;background:#efeaff;color:var(--pri-d);border:none;padding:14px 16px;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;text-align:right}
+.currtoggle::after{content:'▼';margin-inline-start:auto;font-size:11px}
+.currlist{display:none;border-top:1px solid var(--line)}
+.currlist.on{display:block}
+.lesson.here{background:#fff8ea}
+.lesson.here .st{background:var(--amber);color:#4a3400}
+.mbar{position:fixed;bottom:0;left:0;right:0;background:#1d1b2e;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:8px;z-index:50;box-shadow:0 -6px 20px rgba(0,0,0,.25);flex-wrap:wrap}
+.mbar .mtitle{font-size:12.5px;font-weight:700;flex:1;min-width:180px}
+.mbar button{border:none;border-radius:10px;padding:7px 13px;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
+.mbar .mstop{background:#3a3752;color:#cfcbe8}
+.mbar .mnext{background:var(--amber);color:#4a3400}
+.mbar .mdone{color:#7de3b0;font-weight:800;font-size:13px}
+body.marathon .wrap{padding-bottom:150px}
 table.t th{color:var(--chalk)}
 </style>
 </head>
@@ -165,6 +180,8 @@ function home(){
 function subject(id){
   const s = SUBJECTS.find(x=>x.id===id);
   if(!s) return home();
+  const firstReady = s.lessons.findIndex((_,i)=>hasData(s.id,i));
+  const playAll = firstReady>=0 ? `<button class="playall" onclick="location.hash='#/s/${s.id}/lesson/${firstReady}/play'">▶️ اشرحلي المنهج كله بالترتيب — من الدرس 1 لآخره</button>` : '';
   let units = s.units.map(u=>{
     let rows = '';
     for(let i=u.range[0]; i<=u.range[1]; i++){
@@ -180,6 +197,7 @@ function subject(id){
   <header class="top"><h1>${s.icon} ${s.name}</h1><p>${s.desc}</p></header>
   <div class="wrap">
     <button class="back" onclick="location.hash='#/'">→ كل المواد</button>
+    ${playAll}
     ${units}
   </div>`;
 }
@@ -189,7 +207,7 @@ function escSteps(steps, ORD){ return steps.map((s,i)=>`
     ${s.why?`<div class="why"><button>مش فاهم الخطوة دي 🤔</button><div class="box">${s.why}</div></div>`:''}
   </div>`).join(''); }
 
-function lessonView(sid, idx){
+function lessonView(sid, idx, play){
   const s = SUBJECTS.find(x=>x.id===sid);
   const d = hasData(sid, idx);
   if(!s || !d){
@@ -213,6 +231,22 @@ function lessonView(sid, idx){
       <div class="ans">${p.a}</div>
     </div>`).join('')}
     <div class="donechip">🎉 كده خلصت الدرس ده</div></div>` : '';
+  const curr = `
+    <div class="curr">
+      <button class="currtoggle">📚 شرح المنهج كله بالترتيب — من الدرس 1 لآخره</button>
+      <div class="currlist">
+        ${s.lessons.map((t,i)=>{const r=hasData(sid,i);return `<div class="lesson ${r?'ready':''} ${i===idx?'here':''}" onclick="location.hash='#/s/${sid}/lesson/${i}${play?'/play':''}'">
+          <span class="num">${i+1}</span><span>${t}</span>
+          <span class="st ${r?'ready':'soon'}">${r?(i===idx?'إنت هنا 👈':'اتشرح ✅'):'بيتجهز'}</span>
+        </div>`;}).join('')}
+      </div>
+    </div>`;
+  const nextReady = hasData(sid, idx+1);
+  const mbar = play ? `<div class="mbar">
+      <span class="mtitle">▶️ بشرحلك المنهج كله بالترتيب — الدرس ${idx+1} من ${s.lessons.length}</span>
+      <button class="mstop">⏸️ وقّف</button>
+      ${nextReady?`<button class="mnext" onclick="location.hash='#/s/${sid}/lesson/${idx+1}/play'">الدرس اللي بعده (${idx+2}) ▶️</button>`:`<span class="mdone">🎉 خلصت المنهج كله!</span>`}
+    </div>` : '';
   return `
   <header class="top"><h1>${s.icon} ${d.t}</h1><p>${s.name} • شرح خطوة بخطوة بالتبسيط</p></header>
   <div class="wrap">
@@ -223,23 +257,32 @@ function lessonView(sid, idx){
     </div>
     ${boards}
     ${prac}
+    ${curr}
     <footer>المعلّم الذكي — تالتة إعدادي، الترم الأول</footer>
-  </div>`;
+  </div>
+  ${mbar}`;
 }
 
 function render(){
   const h = location.hash || '#/';
   let html;
-  const m = h.match(/^#\/s\/(\w+)\/lesson\/(\d+)/);
-  if(m) html = lessonView(m[1], +m[2]);
-  else if(h.startsWith('#/s/')) html = subject(h.split('/')[2]);
-  else html = home();
+  const m = h.match(/^#\/s\/(\w+)\/lesson\/(\d+)(\/play)?/);
+  if(m){ html = lessonView(m[1], +m[2], !!m[3]); _PLAY=!!m[3]; _SID=m[1]; _IDX=+m[2]; }
+  else { _PLAY=false; if(h.startsWith('#/s/')) html = subject(h.split('/')[2]);
+  else html = home(); }
   $('#app').innerHTML = html;
   window.scrollTo(0,0);
   wire();
 }
 
+let _PLAY=false,_SID=null,_IDX=0,_mt=null,_ma=null;
 function wire(){
+  if(_mt){ clearInterval(_mt); _mt=null; }
+  if(_ma){ _ma.pause(); _ma=null; }
+  document.body.classList.toggle('marathon', _PLAY);
+  document.querySelectorAll('.currtoggle').forEach(b=>{
+    b.onclick = ()=> b.parentElement.querySelector('.currlist').classList.toggle('on');
+  });
   document.querySelectorAll('.why>button').forEach(b=>{
     b.onclick = ()=> b.parentElement.querySelector('.box').classList.toggle('on');
   });
@@ -295,6 +338,26 @@ function wire(){
       timer = setInterval(tick, 2600);
     };
   });
+}
+  document.querySelectorAll('.mstop').forEach(b=>{
+    b.onclick = ()=>{ if(_mt){clearInterval(_mt); _mt=null;} if(_ma){_ma.pause(); _ma=null;} const t=document.querySelector('.mbar .mtitle'); if(t) t.textContent='⏸️ الشرح واقف — دوس «الدرس اللي بعده» أو ارجع وشغّل من أي درس'; b.disabled=true; };
+  });
+  if(_PLAY){
+    const boards=[...document.querySelectorAll('.board')];
+    const playBoard=(i)=>{
+      if(i>=boards.length){ const t=document.querySelector('.mbar .mtitle'); if(t) t.textContent='✅ خلص الدرس ده — دوس «الدرس اللي بعده» ▶️'; return; }
+      boards[i].scrollIntoView({behavior:'smooth',block:'start'});
+      const steps=[...boards[i].querySelectorAll('.step')];
+      _ma=new Audio('audio/'+_SID+'-l'+_IDX+'-b'+i+'.ogg'); _ma.play().catch(()=>{_ma=null;});
+      _mt=setInterval(()=>{
+        const hidden=steps.find(s=>!s.classList.contains('on'));
+        if(!hidden){ clearInterval(_mt); _mt=null; if(_ma){_ma.pause(); _ma=null;} playBoard(i+1); return; }
+        hidden.classList.add('on');
+        setProg(boards[i]);
+      }, 2600);
+    };
+    setTimeout(()=>playBoard(0), 900);
+  }
 }
 function update_next(btn, board){
   const steps = board.querySelectorAll('.step');

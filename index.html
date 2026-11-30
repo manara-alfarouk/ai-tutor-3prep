@@ -62,7 +62,8 @@ header.top p{opacity:.92;font-size:14px;margin-top:4px}
 .dots i.on{background:var(--pri);transform:scale(1.15)}
 .controls{margin-top:12px;display:flex;flex-direction:column;gap:8px}
 .whybtn{background:#fff;border:2px solid var(--amber);color:#8a6100;border-radius:14px;padding:11px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
-.why .box{background:#fff7e6;border:1.5px dashed var(--amber);color:#7a5a00}
+.why .box{display:none;background:#fff7e6;border:1.5px dashed var(--amber);color:#7a5a00;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13.5px;text-align:right}
+.why .box.on{display:block;animation:pop .25s ease}
 .why .box::before{content:'🧑‍🏫 بص يا بطل، ';font-weight:800;color:#8a6100}
 .prog{height:6px;background:#efecf8;border-radius:99px;margin-top:12px;overflow:hidden}
 .prog>i{display:block;height:100%;background:var(--amber);width:0;transition:width .45s}

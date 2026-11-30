@@ -316,10 +316,10 @@ function render(){
   wire();
 }
 
-let _PLAY=false,_SID=null,_IDX=0,_mt=null,_ma=null;
+let _PLAY=false,_SID=null,_IDX=0,_mt=null,_ma=null,_chain=null;
 function wire(){
   if(_mt){ clearInterval(_mt); _mt=null; }
-  if(_ma){ _ma.pause(); _ma=null; }
+  if(_chain){ _chain.stop(); _chain=null; }
   document.body.classList.toggle('marathon', _PLAY);
   document.querySelectorAll('.currtoggle').forEach(b=>{
     b.onclick = ()=> b.parentElement.querySelector('.currlist').classList.toggle('on');
@@ -343,6 +343,20 @@ function wire(){
       st.appendChild(s);
     }
   });
+  function playChain(base){
+    const paths=[base, base.replace('.ogg','-p1.ogg'), base.replace('.ogg','-p2.ogg'), base.replace('.ogg','-p3.ogg')];
+    let idx=0, cur=null;
+    const go=()=>{
+      if(idx>=paths.length){ cur=null; _ma=null; return; }
+      const a=new Audio(paths[idx++]);
+      a.addEventListener('error',()=>go());
+      a.addEventListener('ended',()=>go());
+      cur=a; _ma=a;
+      a.play().catch(()=>{});
+    };
+    go();
+    return { stop:()=>{ if(cur){ cur.pause(); } _ma=null; } };
+  }
   document.querySelectorAll('.board').forEach(board=>{
     const frames=[...board.querySelectorAll('.frame')];
     const empty=board.querySelector('.empty');
@@ -351,7 +365,7 @@ function wire(){
     const next=board.querySelector('.nextbtn');
     const whyb=board.querySelector('.whybtn');
     const prog=board.querySelector('.prog>i');
-    let cur=-1, timer=null, audio=null;
+    let cur=-1, timer=null, chain=null;
     const show=(n)=>{
       cur=n;
       frames.forEach((f,k)=>f.classList.toggle('on',k===n));
@@ -373,17 +387,17 @@ function wire(){
     if(play) play.onclick=()=>{
       if(timer){
         clearInterval(timer); timer=null;
-        if(audio){ audio.pause(); audio=null; }
+        if(chain){ chain.stop(); chain=null; }
         play.textContent='▶️ ابدأ الشرح'; play.classList.remove('playing');
         return;
       }
       play.textContent='⏸️ وقّف الشرح'; play.classList.add('playing');
-      audio=new Audio(play.dataset.audio); audio.play().catch(()=>{ audio=null; });
+      chain=playChain(play.dataset.audio);
       if(cur>=frames.length-1) show(-1);
       const tick=()=>{
         if(cur>=frames.length-1){
           clearInterval(timer); timer=null;
-          if(audio){ audio.pause(); audio=null; }
+          if(chain){ chain.stop(); chain=null; }
           play.textContent='▶️ اسمعها تاني'; play.classList.remove('playing');
           return;
         }
@@ -396,7 +410,7 @@ function wire(){
     show(-1);
   });
   document.querySelectorAll('.mstop').forEach(b=>{
-    b.onclick = ()=>{ if(_mt){clearInterval(_mt); _mt=null;} if(_ma){_ma.pause(); _ma=null;} const t=document.querySelector('.mbar .mtitle'); if(t) t.textContent='⏸️ الشرح واقف — دوس «الدرس اللي بعده» أو ارجع وشغّل من أي درس'; b.disabled=true; };
+    b.onclick = ()=>{ if(_mt){clearInterval(_mt); _mt=null;} if(_chain){_chain.stop(); _chain=null;} const t=document.querySelector('.mbar .mtitle'); if(t) t.textContent='⏸️ الشرح واقف — دوس «الدرس اللي بعده» أو ارجع وشغّل من أي درس'; b.disabled=true; };
   });
   if(_PLAY){
     const boards=[...document.querySelectorAll('.board')];
@@ -408,10 +422,10 @@ function wire(){
       const dots=[...boards[i].querySelectorAll('.dots i')];
       const prog=boards[i].querySelector('.prog>i');
       let cur=-1;
-      _ma=new Audio('audio/'+_SID+'-l'+_IDX+'-b'+i+'.ogg'); _ma.play().catch(()=>{_ma=null;});
+      _chain=playChain('audio/'+_SID+'-l'+_IDX+'-b'+i+'.ogg');
       _mt=setInterval(()=>{
         cur++;
-        if(cur>=frames.length){ clearInterval(_mt); _mt=null; if(_ma){_ma.pause(); _ma=null;} playBoard(i+1); return; }
+        if(cur>=frames.length){ clearInterval(_mt); _mt=null; if(_chain){_chain.stop(); _chain=null;} playBoard(i+1); return; }
         frames.forEach((f,k)=>f.classList.toggle('on',k===cur));
         if(empty) empty.style.display='none';
         dots.forEach((d,k)=>d.classList.toggle('on',k<=cur));

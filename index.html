@@ -343,6 +343,14 @@ function wire(){
       st.appendChild(s);
     }
   });
+  function probeDur(src){
+    return new Promise(res=>{
+      const a=new Audio(); a.preload='metadata';
+      a.onloadedmetadata=()=>res(a.duration||0);
+      a.onerror=()=>res(0);
+      a.src=src;
+    });
+  }
   function playChain(base){
     const paths=[base, base.replace('.ogg','-p1.ogg'), base.replace('.ogg','-p2.ogg'), base.replace('.ogg','-p3.ogg')];
     let idx=0, cur=null;
@@ -395,6 +403,7 @@ function wire(){
       chain=playChain(play.dataset.audio);
       if(cur>=frames.length-1) show(-1);
       const tick=()=>{
+        if(!timer) return;
         if(cur>=frames.length-1){
           clearInterval(timer); timer=null;
           if(chain){ chain.stop(); chain=null; }
@@ -404,8 +413,15 @@ function wire(){
         show(cur+1);
         board.scrollIntoView({behavior:'smooth',block:'center'});
       };
-      timer=setInterval(tick,2600);
-      tick();
+      const base=play.dataset.audio;
+      const paths=[base, base.replace('.ogg','-p1.ogg'), base.replace('.ogg','-p2.ogg'), base.replace('.ogg','-p3.ogg')];
+      Promise.all(paths.map(probeDur)).then(ds=>{
+        if(!play.classList.contains('playing')) return;
+        const total=ds.reduce((a,b)=>a+b,0);
+        const ms = total>0 ? Math.max(3000, total*1000/frames.length) : 2600;
+        timer=setInterval(tick,ms);
+        tick();
+      });
     };
     show(-1);
   });
@@ -423,14 +439,21 @@ function wire(){
       const prog=boards[i].querySelector('.prog>i');
       let cur=-1;
       _chain=playChain('audio/'+_SID+'-l'+_IDX+'-b'+i+'.ogg');
-      _mt=setInterval(()=>{
-        cur++;
-        if(cur>=frames.length){ clearInterval(_mt); _mt=null; if(_chain){_chain.stop(); _chain=null;} playBoard(i+1); return; }
-        frames.forEach((f,k)=>f.classList.toggle('on',k===cur));
-        if(empty) empty.style.display='none';
-        dots.forEach((d,k)=>d.classList.toggle('on',k<=cur));
-        if(prog) prog.style.width=((cur+1)/frames.length*100)+'%';
-      }, 2600);
+      const _base='audio/'+_SID+'-l'+_IDX+'-b'+i+'.ogg';
+      const _paths=[_base, _base.replace('.ogg','-p1.ogg'), _base.replace('.ogg','-p2.ogg'), _base.replace('.ogg','-p3.ogg')];
+      Promise.all(_paths.map(probeDur)).then(ds=>{
+        if(_mt) return;
+        const total=ds.reduce((a,b)=>a+b,0);
+        const ms = total>0 ? Math.max(3000, total*1000/frames.length) : 2600;
+        _mt=setInterval(()=>{
+          cur++;
+          if(cur>=frames.length){ clearInterval(_mt); _mt=null; if(_chain){_chain.stop(); _chain=null;} playBoard(i+1); return; }
+          frames.forEach((f,k)=>f.classList.toggle('on',k===cur));
+          if(empty) empty.style.display='none';
+          dots.forEach((d,k)=>d.classList.toggle('on',k<=cur));
+          if(prog) prog.style.width=((cur+1)/frames.length*100)+'%';
+        }, ms);
+      });
     };
     setTimeout(()=>playBoard(0), 900);
   }

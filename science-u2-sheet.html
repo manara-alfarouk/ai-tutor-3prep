@@ -27,6 +27,7 @@ header h1{font-size:22px;font-weight:900}header p{font-size:13.5px;opacity:.95}
 .t th,.t td{border:1px solid var(--line);padding:6px 8px;text-align:center}.t th{background:#efeaff}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
 @media print{body{background:#fff;font-size:12px}header{background:#fff;color:#000;border-bottom:2px solid #000;border-radius:0;padding:6px}.bar,.note.noprint{display:none}.sec{border:1px solid #999;padding:6px 10px;margin:6px 0}.trap{background:#fff;border:1px solid #999;color:#000}.law{background:#fff;border:1px solid #bbb}}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 </style>
 </head>
 <body>
@@ -42,7 +43,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
 <div class="sec"><h2><span>1</span>كمية الكهربية وشدة التيار</h2>
 <div class="row"><b>شدة التيار:</b> كمية الكهربية (الشحنة) اللي بتعدّي مقطع من الموصل في الثانية الواحدة.</div>
 <div class="law">I = Q ÷ t &nbsp;&nbsp; Q = I × t</div>
-<div class="row"><b>الوحدات:</b> Q بالكولوم (C) • I بالأمبير (A) • t بالثانية (s) • <bdi dir="ltr">1 A = 1 C/s</bdi>. بتتقاس بالأميتر على التوالي.</div>
+<div class="row"><b>الوحدات:</b> Q بالكولوم (C) • I بالأمبير (A) • t بالثانية (s) • <span class="ltr">1 A = 1 C/s</span>. بتتقاس بالأميتر على التوالي.</div>
 <div class="trap">⚠️ فخ الامتحان: الزمن لازم بالثواني. 5 دقائق = 300 ثانية، مش 5.</div></div>
 
 <div class="sec"><h2><span>2</span>فرق الجهد الكهربي</h2>
@@ -69,20 +70,20 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
 <tr><td>فرق الجهد</td><td>بيتقسّم (V = V1 + V2)</td><td>نفسه على كل فرع</td></tr>
 <tr><td>المقاومة المكافئة</td><td dir="ltr">R = R1 + R2 + ...</td><td dir="ltr">1/R = 1/R1 + 1/R2</td></tr>
 <tr><td>الحجم</td><td>أكبر من أكبر مقاومة</td><td>أصغر من أصغر مقاومة</td></tr></table>
-<div class="row"><b>اختصارات:</b> مقاومتين على التوازي: <bdi dir="ltr">R = (R1 × R2) ÷ (R1 + R2)</bdi>. وعدد n مقاومة متماثلة على التوازي: <bdi dir="ltr">R = R1 ÷ n</bdi> (R1 = المقاومة الواحدة).</div>
+<div class="row"><b>اختصارات:</b> مقاومتين على التوازي: <span class="ltr">R = (R1 × R2) ÷ (R1 + R2)</span>. وعدد n مقاومة متماثلة على التوازي: <span class="ltr">R = R1 ÷ n</span> (R1 = المقاومة الواحدة).</div>
 <div class="trap">⚠️ فخ الامتحان: المقاومة المكافئة على التوازي دايمًا أصغر من أي مقاومة فيهم. لو طلعت أكبر، يبقى في خطأ في الحساب. وفي حالة التوالي بنجمع، في التوازي بنجمع المقلوب.</div></div>
 
 <div class="sec"><h2><span>6</span>القدرة والطاقة والكيلووات ساعة والتكلفة</h2>
 <div class="row"><b>القدرة الكهربية:</b> معدل الشغل (الطاقة) المبذول في الثانية. جهاز 1500 وات يعني بيستهلك 1500 جول كل ثانية.</div>
 <div class="law">P = W ÷ t = V × I &nbsp;&nbsp; E = P × t</div>
-<div class="row"><b>الوحدات:</b> القدرة بالوات (W) = جول/ثانية • الطاقة بالجول، أو بالكيلووات ساعة (kWh) • <bdi dir="ltr">1 kWh = 1000 W × 3600 s = 3,600,000 J</bdi>.</div>
+<div class="row"><b>الوحدات:</b> القدرة بالوات (W) = جول/ثانية • الطاقة بالجول، أو بالكيلووات ساعة (kWh) • <span class="ltr">1 kWh = 1000 W × 3600 s = 3,600,000 J</span>.</div>
 <div class="law">التكلفة = (القدرة بالكيلووات × الساعات) × سعر الكيلووات ساعة</div>
-<div class="trap">⚠️ فخ الامتحان: الكيلووات ساعة وحدة طاقة مش قدرة. حوّل الوات إلى كيلووات (÷ 1000) قبل الضرب. مثال: 1500 وات نص ساعة أسبوع = <bdi dir="ltr">1.5 × 0.5 × 7 = 5.25 kWh</bdi> ثم <bdi dir="ltr">5.25 × 1.55 ≈ 8.14</bdi> جنيه تقريبًا.</div></div>
+<div class="trap">⚠️ فخ الامتحان: الكيلووات ساعة وحدة طاقة مش قدرة. حوّل الوات إلى كيلووات (÷ 1000) قبل الضرب. مثال: 1500 وات نص ساعة أسبوع = <span class="ltr">1.5 × 0.5 × 7 = 5.25 kWh</span> ثم <span class="ltr">5.25 × 1.55 ≈ 8.14</span> جنيه تقريبًا.</div></div>
 
 <div class="sec"><h2><span>7</span>البطارية والقوة الدافعة والمقاومة الداخلية</h2>
 <div class="row"><b>القوة الدافعة الكهربية للبطارية:</b> الشغل المبذول لنقل وحدة الشحنات حول الدائرة كلها، وبتتقاس بالفولت. جزء منها بيضيع جوه البطارية في التغلب على مقاومتها الداخلية.</div>
 <div class="law">ق.د.ك = فرق الجهد بين القطبين + الفاقد داخل البطارية</div>
-<div class="row"><b>الأعمدة:</b> على التوالي بتتجمع قوتها الدافعة (<bdi dir="ltr">3 × 2 V = 6 V</bdi>). البطارية = عمودين أو أكتر متصلين.</div>
+<div class="row"><b>الأعمدة:</b> على التوالي بتتجمع قوتها الدافعة (<span class="ltr">3 × 2 V = 6 V</span>). البطارية = عمودين أو أكتر متصلين.</div>
 <div class="trap">⚠️ فخ الامتحان: فرق الجهد بين قطبي البطارية في الدائرة المغلقة أقل من قوتها الدافعة بسبب المقاومة الداخلية. وأول خطوة في مسائل الأعمدة: اجمع الأعمدة على التوالي الأول.</div></div>
 
 <div class="sec"><h2><span>8</span>المغناطيس الدائم والمغناطيس الكهربي</h2>

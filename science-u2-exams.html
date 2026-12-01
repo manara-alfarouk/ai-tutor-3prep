@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نماذج المراجعة — العلوم وحدة 2 (الكهربية والمغناطيسية)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2fb;--card:#fff;--ink:#1d1b2e;--muted:#6d6a85;--pri:#6c4cf1;--pri-d:#5537d8;--green:#0f7b5c;--red:#d6454a;--amber:#ffb020;--line:#e6e2f5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+header{background:linear-gradient(135deg,#0f7b5c,#2bb673);color:#fff;padding:22px 16px 30px;border-radius:0 0 26px 26px;text-align:center}
+header h1{font-size:22px;font-weight:900}header p{font-size:13.5px;opacity:.95}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 80px}
+.score{position:sticky;top:0;z-index:5;background:#fff;border:1px solid var(--line);border-radius:0 0 16px 16px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.score .bar{flex:1;height:8px;background:#ece8fa;border-radius:9px;margin:0 12px;overflow:hidden}.score .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6c4cf1,#2bb673);transition:.4s}
+.back{background:none;border:none;color:var(--pri);font:inherit;font-weight:800;margin:14px 0 4px;cursor:pointer}
+.tabs{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.tab{flex:1;min-width:140px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px;font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+.tab.on{border-color:var(--pri);background:#efeaff;color:var(--pri-d)}
+.tab small{display:block;font-weight:600;color:var(--muted);font-size:11.5px}
+.note{background:#fff7e6;border:1.5px dashed var(--amber);color:#7a5a00;border-radius:14px;padding:10px 14px;font-size:13px;margin:10px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.q .meta{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:4px}
+.q h3{font-size:16.5px;font-weight:800;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:right;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;margin:7px 0;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--pri)}
+.opt.ok{border-color:var(--green);background:#e7f8f1}.opt.no{border-color:var(--red);background:#fdeceb}
+.opt.locked{cursor:default}
+input.num,textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:15px;background:#fff}
+textarea{min-height:76px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0}
+.row label{font-weight:700;min-width:90px;font-size:14px}
+.btn{background:var(--pri);color:#fff;border:none;border-radius:12px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer;margin:8px 4px 0 0}
+.btn.sec{background:#efeaff;color:var(--pri-d)}.btn.g{background:var(--green)}.btn.o{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.res{margin-top:12px;border-radius:14px;padding:12px 14px;font-weight:700}
+.res.good{background:#e7f8f1;color:#0a5a43}.res.bad{background:#fdeceb;color:#8f2a2e}.res.info{background:#eef3ff;color:#27428a}
+.model{background:#fff;border:2.5px dashed var(--green);border-radius:16px;padding:14px;margin:10px 0;text-align:center;font-size:19px;font-weight:900;color:#0a5a43}
+.board{background:#fff;border:2px solid #cfe9dd;border-radius:16px;padding:12px;margin-top:10px;position:relative;overflow:hidden}
+.board h4{font-size:14px;color:var(--green);margin-bottom:6px}
+.step{display:none;padding:8px 10px;margin:6px 0;border-radius:10px;background:#f6fbf8;animation:pop .35s}
+.step.on{display:block}.step b.ord{color:var(--pri-d);margin-inline-end:6px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.why{display:none;background:#fff7e6;border-radius:10px;padding:9px 12px;margin-top:6px;font-size:14px}.why.on{display:block}
+.mine{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+.mine.ok{background:#e7f8f1;color:#0a5a43}.mine.chk{background:#fff4dc;color:#7a5a00}.mine.unc{background:#f0f0f6;color:#555}
+.blob{position:absolute;border-radius:50%;filter:blur(24px);opacity:.25;animation:drift 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(30px,-16px)}}
+.final{background:linear-gradient(135deg,#6c4cf1,#9b6cf3);color:#fff;border-radius:18px;padding:18px;text-align:center;margin:18px 0;font-weight:800}
+svg{max-width:100%;height:auto}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<header><h1>🔬 نماذج المراجعة — وحدة 2</h1><p>الكهربية والمغناطيسية • صفحات 72 إلى 76 من كتابك • جاوب وشوف الحل الصح والشرح</p></header>
+<div class="wrap">
+<button class="back" onclick="location.href='index.html#/s/science'">→ رجوع للعلوم</button>
+<div class="score"><span id="sc">النتيجة: 0</span><div class="bar"><i id="bar"></i></div><span id="pr">0/0</span></div>
+<div class="note">📸 الأسئلة متنقّلة من صور كتابك (صفحات 72–76). الإجابات النموذجية والشرح من المنهج العام للوحدة، ومراجعتي على إجاباتك بخط إيدك بتكون بكل لطف، وفي حتت الخط فيها مش واضح عندي فبقولك كده بصراحة. <br>ملاحظة: الأسئلة اللي في الصفحة 77 (الكيمياء في النموذج التراكمي) ما اتصورتش كاملة فمش موجودة هنا.</div>
+<div class="tabs" id="tabs"></div>
+<div id="list"></div>
+<div id="final"></div>
+<footer>المعلّم الذكي — علوم تالتة إعدادي، الترم الأول</footer>
+</div>
+<script>
+var ORD=['أولًا','ثانيًا','ثالثًا','رابعًا','خامسًا','سادسًا','سابعًا'];
+var CIRCUIT='<svg viewBox="0 0 690 300" width="560" xmlns="http://www.w3.org/2000/svg" font-family="Cairo,sans-serif" font-size="14"><g stroke="#123a2c" stroke-width="3" fill="none" stroke-linecap="round"><path d="M40 40H90M135 40H175M205 40H250M300 40H330M380 40H560V95M560 165V250H420M250 250H40V165M40 95V40"/><path d="M90 40L130 22"/><path d="M420 250V215M250 250V215M250 215H280M390 215H420M250 285H420M250 250V285M420 250V285" /><path d="M560 95H640V112M640 148V165H560"/></g><g stroke="#123a2c" stroke-width="3"><line x1="22" y1="97" x2="58" y2="97"/><line x1="30" y1="108" x2="50" y2="108"/><line x1="22" y1="123" x2="58" y2="123"/><line x1="30" y1="134" x2="50" y2="134"/><line x1="22" y1="149" x2="58" y2="149"/><line x1="30" y1="160" x2="50" y2="160"/></g><g fill="#fff" stroke="#123a2c" stroke-width="3"><circle cx="190" cy="40" r="15"/><circle cx="640" cy="130" r="18"/><circle cx="560" cy="130" r="20"/><rect x="250" y="28" width="50" height="24"/><rect x="330" y="28" width="50" height="24"/><rect x="280" y="203" width="110" height="24" style="display:none"/></g><g fill="#fff" stroke="#123a2c" stroke-width="3"><rect x="300" y="203" width="70" height="24" transform="translate(-20 0)"/><rect x="300" y="273" width="70" height="24" transform="translate(-20 -12)"/></g><g fill="#123a2c" font-weight="800" text-anchor="middle"><text x="190" y="45">A</text><text x="640" y="135">V</text><text x="275" y="46">R1</text><text x="355" y="46">R2</text><text x="315" y="221">R3</text><text x="315" y="279">R4</text><text x="560" y="135">💡</text><text x="108" y="70" font-size="12">مفتاح مغلق</text><text x="86" y="195" font-size="12">3 أعمدة</text></g></svg>';
+var Q=[
+// ===== النموذج 1 =====
+{m:1,pg:'72',n:'س1 (أ-1)',type:'mcq',q:'أي الوحدات الآتية تكافئ وحدة جول / كولوم؟',opts:['الأمبير','الفولت','الأوم','الثانية'],ans:1,
+ steps:['فرق الجهد = الشغل ÷ الشحنة، يعني جول ÷ كولوم.','وحدة فرق الجهد هي الفولت.','يبقى جول/كولوم = فولت.'],
+ mine:['ok','اخترت الفولت وعليه دايرة، وده صح 👏']},
+{m:1,pg:'72',n:'س1 (أ-2)',type:'mcq',q:'مقاومة مكافئة لثلاث مقاومات متماثلة على التوازي = 2 أوم. كم تصبح مكافئتها لو وُصّلت على التوالي؟',opts:['2 أوم','3 أوم','6 أوم','18 أوم'],ans:3,
+ steps:['على التوازي لثلاث مقاومات متماثلة: المكافئة = المقاومة الواحدة ÷ 3.','يعني 2 = R ÷ 3، فكل مقاومة R = 2 × 3 = 6 أوم.','على التوالي بنجمع: 6 + 6 + 6 = 18 أوم.'],
+ why:'التوازي بيقلّل المقاومة (المكافئة أصغر من أي واحدة)، والتوالي بيكبّرها (بنجمعهم).',
+ mine:['ok','اخترت 18 أوم وعليها دايرة، صح تمامًا ✅']},
+{m:1,pg:'72',n:'س1 (ب-1)',type:'text',q:'في المحرك الكهربي يدور الملف بين قطبي مغناطيس. كيف يمكن عكس اتجاه دوران الملف بطريقتين مختلفتين؟',
+ model:'1) نعكس قطبي المغناطيس (نبدّل الشمالي بالجنوبي).\n2) نعكس قطبي البطارية (يعني نعكس اتجاه التيار في الملف).',
+ steps:['اتجاه حركة الملف بيتحدد بحاجتين: اتجاه المجال المغناطيسي واتجاه التيار.','لو غيّرت واحدة منهم بس، الدوران يتعاكس.','يبقى الطريقتين: عكس قطبي المغناطيس، أو عكس قطبي البطارية.'],
+ mine:['ok','كتبت "عكس قطبي المغناطيس أو قطبي البطارية"، وده بالظبط الصح ✅']},
+{m:1,pg:'72',n:'س1 (ب-1)',type:'text',q:'كيف يمكن تحويل المحرك الكهربي إلى مولد كهربي لاستخدامه في تشغيل مصباح؟',
+ model:'نشيل البطارية ونوصّل طرفي الملف بمصباح، وبعدين ندوّر الملف بالإيد أو بأي قوة ميكانيكية بين قطبي المغناطيس، فيتولّد تيار يضيء المصباح.',
+ steps:['المحرك بياخد كهربا ويدّي حركة. المولد العكس: بياخد حركة ويدّي كهربا.','فنفصل البطارية ونوصّل مكانها المصباح.','وندوّر الملف بين القطبين، فتتولّد قوة دافعة وتيار يضيء المصباح.'],
+ mine:['chk','كتبت إنك تستبدل البطارية بمصباح، وده نص الحل 💛 الجزء الناقص إنك لازم تدوّر الملف بقوة ميكانيكية، لأن من غير حركة مفيش تيار.']},
+{m:1,pg:'72',n:'س1 (ب-2) أ',type:'num',q:'مقدار الشحنة 600 كولوم انتقلت بين طرفي موصل خلال 5 دقائق، والشغل المبذول 1800 جول. احسب شدة التيار المار في الموصل.',unit:'أمبير',ans:2,
+ steps:['الزمن لازم بالثواني: 5 × 60 = 300 ثانية.','شدة التيار = الشحنة ÷ الزمن.','I = 600 ÷ 300 = 2 أمبير.'],
+ why:'التيار يعني كام كولوم بيعدّي في الثانية. 600 كولوم في 300 ثانية، يبقى 2 كولوم كل ثانية = 2 أمبير.',
+ mine:['ok','كتبت 2 أمبير، صح ✅']},
+{m:1,pg:'72',n:'س1 (ب-2) ب',type:'num',q:'نفس المسألة: احسب فرق الجهد بين طرفي الموصل (الشغل 1800 جول).',unit:'فولت',ans:3,
+ steps:['فرق الجهد = الشغل ÷ الشحنة.','V = 1800 ÷ 600 = 3.','وحدة فرق الجهد الفولت، يبقى 3 فولت.'],
+ mine:['chk','الرقم 3 اللي جبته صح 👏 بس الوحدة باين إنها اتكتبت (كيلو جول) والصح (فولت). الجول للشغل، والفولت لفرق الجهد.']},
+{m:1,pg:'72',n:'س2 (أ-1)',type:'mcq',q:'تمر نفس شدة التيار الكهربي في كل المقاومات المتصلة على ......، بينما ينجزّأ التيار عند توصيل المقاومات على التوازي.',opts:['التوالي','التوازي'],ans:0,
+ steps:['على التوالي مفيش تفرّع، الطريق واحد، فالتيار نفسه بيعدّي على الكل.','على التوازي فيه تفرّعات والتيار بيتقسّم.'],
+ mine:['ok','كتبت "التوالي"، صح ✅']},
+{m:1,pg:'72',n:'س2 (أ-2)',type:'mcq',q:'العالم ...... هو أول من لاحظ التأثير المغناطيسي للتيار الكهربي.',opts:['أورستد','فاراداي','أوم','أمبير'],ans:0,
+ steps:['أورستد لاحظ بالصدفة إن إبرة البوصلة بتتحرك لما يعدّي تيار في سلك جنبها.','ده أول دليل إن التيار الكهربي له تأثير مغناطيسي.'],
+ mine:['unc','الاسم اللي كتبته الخط فيه صغير وماقدرتش أقراه بثقة، قارنه بـ: أورستد.']},
+{m:1,pg:'72',n:'س2 (ب-1) علل',type:'text',q:'علل: فرق الجهد بين قطبي البطارية يكون غالبًا أقل من قوتها الدافعة الكهربية.',
+ model:'لأن جزء من القوة الدافعة بيضيع جوه البطارية نفسها في التغلب على مقاومتها الداخلية، فالباقي هو اللي بيظهر بين القطبين.',
+ steps:['القوة الدافعة هي الطاقة الكلية اللي البطارية بتدّيها لكل كولوم.','جزء منها بيروح داخل البطارية عشان يعدّي في مقاومتها الداخلية.','الباقي بس هو اللي بيوصل للدائرة الخارجية، فهو أقل.'],
+ mine:['ok','كتبت إن القوة الدافعة بتتوزع داخل وخارج، وده فهم كويس جدًا ✅ ممكن تضيف كلمة "المقاومة الداخلية" عشان الإجابة تبقى كاملة.']},
+{m:1,pg:'73',n:'س2 (ب-2) علل',type:'text',q:'فسّر: إضاءة مصباح الدراجة عند دوران محور الدينامو الملامس لإطار الدراجة.',
+ model:'لأن دوران الدينامو بيحرّك ملف داخل مجال مغناطيسي فتتولّد قوة دافعة وتيار يضيء المصباح. الطاقة الحركية بتتحول إلى طاقة كهربية.',
+ steps:['الدينامو هو مولد كهربي صغير.','العجلة بتلف الدينامو، فملفه بيلف جوه مجال مغناطيسي.','ده بيولّد تيار، فالمصباح بيضيء. الطاقة الحركية اتحولت لكهربية.'],
+ mine:['ok','كتبت "تتحول الطاقة الحركية إلى كهربية"، صح 👏']},
+{m:1,pg:'73',n:'س2 (ب-2) حساب',type:'num',q:'غلاية ماء قدرتها 1500 وات تعمل نصف ساعة يوميًا. احسب تكلفة استهلاكها لمدة أسبوع، بفرض أن سعر الكيلووات ساعة 1.55 جنيه.',unit:'جنيه',ans:8.14,tol:0.06,
+ steps:['نحوّل القدرة لكيلووات: 1500 ÷ 1000 = 1.5 كيلووات.','الطاقة = القدرة × الزمن = 1.5 × 0.5 × 7 أيام = 5.25 كيلووات ساعة.','التكلفة = الطاقة × السعر = 5.25 × 1.55 = 8.1375 ≈ 8.14 جنيه.'],
+ why:'الكيلووات ساعة هي وحدة الطاقة اللي العداد بيحسبها. اضرب القدرة بالكيلووات في الساعات تطلع الطاقة، وبعدين اضربها في سعر الوحدة.',
+ mine:['chk','حسبت الطاقة 5.25 صح 👏 بس كتبتها بوحدة كيلووات والصح كيلووات ساعة (kWh)، ولسه باقي الخطوة الأخيرة: تضرب في 1.55 فتطلع 8.14 جنيه تقريبًا.']},
+{m:1,pg:'73',n:'س3 (أ-1)',type:'mcq',q:'اكتب ما تدل عليه العبارة: عمودان كهربيان أو أكثر متصلان معًا بطريقة ما في الدائرة الكهربية.',opts:['بطارية','مقاومة','ريوستات','أميتر'],ans:0,
+ steps:['العمود الكهربي الواحد اسمه خلية.','لما نوصّل أكتر من عمود مع بعض بتتكوّن بطارية.'],
+ mine:['ok','كتبت "بطارية"، صح ✅']},
+{m:1,pg:'73',n:'س3 (أ-2)',type:'mcq',q:'اكتب ما تدل عليه العبارة: الممانعة التي تلقاها الشحنات الكهربية أثناء حركتها في الموصلات.',opts:['المقاومة الكهربية','فرق الجهد','شدة التيار','القدرة'],ans:0,
+ steps:['المقاومة هي اللي بتعارض مرور الشحنات في الموصل.','وحدتها الأوم.'],
+ mine:['unc','الكلمة اللي كتبتها خطها فيه مش واضح عندي، المفروض: المقاومة الكهربية.']},
+{m:1,pg:'73',n:'س3 (ب-1) أ',type:'mcq',q:'في تجربة تحقيق قانون أوم عمليًا: عند زيادة فرق الجهد بين طرفي موصل معدني للضعف، ماذا يحدث لمقاومة الموصل؟',opts:['تزيد للضعف','تقل للنصف','تظل ثابتة'],ans:2,
+ steps:['المقاومة صفة في الموصل نفسه (طوله وسمكه ونوعه).','فرق الجهد مبيغيّرش دي، طول ما درجة الحرارة ثابتة.','يبقى تظل ثابتة.'],
+ mine:['ok','كتبت "تظل ثابتة"، صح ✅']},
+{m:1,pg:'73',n:'س3 (ب-1) ب',type:'mcq',q:'وماذا يحدث لشدة التيار المار في الموصل نفسه (فرق الجهد زاد للضعف)؟',opts:['تزيد للضعف','تقل للنصف','تظل ثابتة'],ans:0,
+ steps:['قانون أوم: I = V ÷ R.','R ثابتة وV بقى ضعف.','يبقى I بقى ضعف.'],
+ mine:['ok','كتبت "هتزيد للضعف"، صح ✅']},
+{m:1,pg:'73',n:'س3 (ب-2)',type:'text',q:'حدد وجه تشابه ووجه اختلاف بين المغناطيس الدائم والمغناطيس الكهربي.',
+ model:'التشابه: الاتنين بيجذبوا الحديد ولهم قطبين شمالي وجنوبي.\nالاختلاف: المغناطيس الدائم قوته ثابتة ومش بنتحكم فيها، والكهربي بنتحكم في قوته (بشدة التيار وعدد اللفات) وبيبطل لما نقطع التيار.',
+ steps:['التشابه: الاتنين لهم قطبين وبيجذبوا الحديد.','الاختلاف الأول: الدائم قوته ثابتة، والكهربي بنتحكم في قوته.','الاختلاف التاني: الكهربي مؤقت وبيبطل بقطع التيار.'],
+ mine:['chk','كتبت الاختلاف صح (الدائم مش بنتحكم في قوته والكهربي بنتحكم) 👏 الناقص بس وجه التشابه.']},
+{m:1,pg:'73',n:'س4 (أ-1)',type:'mcq',q:'بطارية السيارة تُعد مصدرًا للتيار المتردد.',opts:['✔ صح','✘ غلط'],ans:1,
+ steps:['البطارية بتدّي تيار مستمر (اتجاه واحد).','التيار المتردد بيتولّد من المولدات (زي الدينامو والكهربا اللي في البيت).','التصويب: بطارية السيارة مصدر للتيار المستمر.'],
+ mine:['ok','حطيت (✘) وده صح، والتصويب: مصدر للتيار المستمر ✅']},
+{m:1,pg:'73',n:'س4 (أ-2)',type:'mcq',q:'يُصنع فتيل المصباح الكهربي من مادة السيليكون.',opts:['✔ صح','✘ غلط'],ans:1,
+ steps:['الفتيل بيتصنع من التنجستن لأنه بيستحمل حرارة عالية جدًا من غير ما يتصهر.','التصويب: يُصنع من التنجستن.'],
+ mine:['unc','العلامة اللي جنب العبارة دي خطها مش واضح عندي. الصح (✘) والتصويب تنجستن.']},
+{m:1,pg:'73',n:'س4 (ب-1)',type:'mcq',q:'في الدائرة الموضحة (بطارية وبعدها مقاومتين 2 أوم فرعين متوازيين): ما نوع توصيل المقاومات؟',opts:['توالي','توازي'],ans:1,
+ steps:['كل مقاومة ليها فرع لوحدها، والتيار بيتقسم بينهم.','ده توازي.'],
+ mine:['ok','كتبت "توازي"، صح ✅']},
+{m:1,pg:'73',n:'س4 (ب-2)',type:'num',q:'احسب شدة التيار الكلي المار في الدائرة (البطارية 3 أعمدة، القوة الدافعة للعمود الواحد 2 فولت، المقاومتان 2 أوم و2 أوم على التوازي).',unit:'أمبير',ans:6,
+ steps:['القوة الدافعة الكلية: الأعمدة على التوالي، يبقى 3 × 2 = 6 فولت.','المقاومة المكافئة على التوازي: (2 × 2) ÷ (2 + 2) = 1 أوم.','التيار الكلي = 6 ÷ 1 = 6 أمبير.'],
+ why:'في المقاومات المتماثلة على التوازي، اقسم المقاومة الواحدة على عددهم: 2 ÷ 2 = 1 أوم.',
+ mine:['ok','باين إنك كتبت 6 أمبير، وده الصح ✅ (الخط شبه 5 شوية، لو قصدت 6 تمام).']},
+{m:1,pg:'74',n:'س4 (ج-1)',type:'text',q:'اذكر أهمية فرشتي المحرك الكهربي.',
+ model:'بتوصّل التيار من البطارية إلى الملف الدوّار (وهو بيلف) وبتخرّجه منه، وبتشتغل مع الحلقتين نصفيتين.',
+ steps:['الملف بيلف، فمش ينفع نوصّل البطارية بسلك ثابت.','الفرشتان بتلمس الحلقتين النصف دايرتين وبتنقل التيار من وإلى الملف.'],
+ mine:['ok','كتبت إنها بتدخّل وتخرّج التيار، وده المعنى الصح ✅']},
+{m:1,pg:'74',n:'س4 (ج-2)',type:'text',q:'اذكر أهمية جهاز منظّم ضربات القلب.',
+ model:'بيرسل نبضات كهربية صغيرة للقلب فيضبط ضرباته وينتظم، لمرضى القلب اللي ضرباتهم مش منتظمة.',
+ steps:['القلب بيشتغل بنبضات كهربية داخلية.','لو النبضات دي ضعيفة أو مش منتظمة، الجهاز بيعوّضها بنبضات كهربية صغيرة.','النتيجة: ضربات القلب تبقى منتظمة.'],
+ mine:['unc','الخط في الإجابة دي صغير ومش قادر أقراه بوضوح، قارنه بالإجابة النموذجية.']},
+// ===== النموذج 2 =====
+{m:2,pg:'74',n:'س1 (أ-1)',type:'mcq',q:'استخرج الكلمة غير المناسبة: المقاومة النوعية / الطول / فرق الجهد / مساحة المقطع',opts:['المقاومة النوعية','الطول','فرق الجهد','مساحة المقطع'],ans:2,
+ steps:['مقاومة الموصل بتتوقف على: نوع المادة (المقاومة النوعية)، والطول، ومساحة المقطع.','فرق الجهد مش من العوامل دي.','يبقى المختلف: فرق الجهد.'],
+ mine:['ok','شطبت "فرق الجهد"، وده صح ✅']},
+{m:2,pg:'74',n:'س1 (أ-2)',type:'mcq',q:'استخرج الوحدة غير المناسبة: Ω.A / J/C / C/s / V',opts:['Ω.A','J/C','C/s','V'],ans:2,
+ steps:['Ω.A = فولت (من قانون أوم: V = I × R).','J/C = فولت.','V = فولت.','أما C/s فهي كولوم/ثانية = أمبير (وحدة التيار).','يبقى المختلف C/s.'],
+ mine:['ok','شطبت C/s، صح 👏']},
+{m:2,pg:'74',n:'س1 (ب-1)',type:'draw',q:'ارسم مخطط لدائرة كهربية موصل فيها مقاومتان على التوالي ومقاومتان على التوازي، مع ثلاثة أعمدة متصلة على التوالي، ومصباح موصل بين طرفيه فولتميتر، وأميتر، ومفتاح مغلق.',svg:CIRCUIT,
+ steps:['نبدأ بالبطارية: 3 أعمدة ورا بعض (على التوالي).','نكمّل الدائرة: مفتاح مغلق، بعده أميتر على التوالي، بعده المقاومتين R1 وR2 ورا بعض.','المقاومتين R3 وR4 في فرعين متوازيين.','المصباح في الدائرة، والفولتميتر بيتوصل على التوازي بين طرفي المصباح (مش على التوالي).','الأميتر دايمًا على التوالي، والفولتميتر دايمًا على التوازي.'],
+ mine:['unc','الرسم ده ماكانش مكتوب بإيدك في الصور، جرّب ترسمه على ورقة وقارن بالرسم.']},
+{m:2,pg:'74',n:'س1 (ب-2) أ',type:'text',q:'ما المقصود بجهاز قدرته 1500 وات؟',model:'جهاز بيستهلك طاقة كهربية مقدارها 1500 جول في كل ثانية.',
+ steps:['القدرة = الطاقة ÷ الزمن.','الوات = جول في الثانية.','يبقى 1500 وات = 1500 جول في كل ثانية.'],
+ mine:['unc','السؤال ده ماكنش فيه إجابة مكتوبة بإيدك في الصور.']},
+{m:2,pg:'74',n:'س1 (ب-2) ب',type:'text',q:'ما المقصود بتيار كهربي مستمر؟',model:'تيار بيسري في اتجاه واحد ثابت ولا بيتغيّر مع الزمن، زي اللي بتدّيه البطارية.',
+ steps:['مستمر يعني اتجاهه واحد.','زي تيار البطارية: دايمًا من القطب الموجب للسالب في الدائرة الخارجية.'],
+ mine:['unc','السؤال ده ماكنش فيه إجابة مكتوبة بإيدك في الصور.']},
+{m:2,pg:'74',n:'س2 (أ-1)',type:'mcq',q:'ما الدور الأساسي الذي يقوم به المصدر الكهربي في الدائرة الكهربية؟',opts:['إنتاج الشحنات الكهربية','إعاقة حركة الشحنات الكهربية','دفع الشحنات الكهربية','إكمال مسار الشحنات الكهربية'],ans:2,
+ steps:['الشحنات موجودة أصلًا في الأسلاك.','المصدر (البطارية) بيدّيها الدفعة اللي تخلّيها تمشي.','يبقى دوره: دفع الشحنات.'],
+ mine:['ok','دوّرت على "دفع الشحنات الكهربية"، صح ✅']},
+{m:2,pg:'74',n:'س2 (أ-2)',type:'mcq',q:'تعتمد فكرة عمل المولد الكهربي على ......',opts:['التأثير المغناطيسي للتيار الكهربي','التأثير الحراري للتيار الكهربي','تولّد عزم ازدواج على ملف يمرّ به تيار وموضوع في مجال مغناطيسي','تولّد قوة دافعة كهربية في ملف عند إدارته في مجال مغناطيسي'],ans:3,
+ steps:['المحرك: كهربا ← حركة (عزم الازدواج).','المولد العكس: حركة ← كهربا.','فكرة المولد: ندوّر ملف في مجال مغناطيسي فتتولّد قوة دافعة (الحث الكهرومغناطيسي).'],
+ mine:['ok','دوّرت على آخر اختيار، صح 👏']},
+{m:2,pg:'75',n:'س2 (ب-1) علل أ',type:'text',q:'علل: تحتوي بعض أجهزة الشحن المتنقلة على عدة أعمدة كهربية متصلة معًا على التوالي.',model:'عشان القوة الدافعة الكلية تزيد (بتتجمع قوة كل عمود) فنحصل على جهد أكبر يشغّل الجهاز.',
+ steps:['على التوالي، القوة الدافعة بتتجمع: V الكلية = مجموعهم.','جهد أكبر يشغّل الأجهزة اللي محتاجة جهد عالي.'],
+ mine:['chk','باين إنك كتبت عن الحصول على تيار أكبر، وده قريب 💛 بس بالتوالي اللي بيزيد مباشرة هو القوة الدافعة (الجهد)، والتيار بيزيد بسببه.']},
+{m:2,pg:'75',n:'س2 (ب-1) علل ب',type:'text',q:'علل: تسمية المغناطيس الكهربي بالمغناطيس المؤقت.',model:'لأنه بيفقد مغناطيسيته بمجرد فصل التيار الكهربي عنه.',
+ steps:['المغناطيس الكهربي بيشتغل بس وقت مرور التيار.','أول ما نفصل التيار بيبطّل جذب.','عشان كده اسمه مؤقت.'],
+ mine:['ok','كتبت إنه بيفقد مغناطيسيته عند فصل التيار، صح ✅']},
+{m:2,pg:'75',n:'س2 (ب-2)',type:'num',q:'بطارية من 4 أعمدة كهربية متماثلة، القوة الدافعة لكل منها 1.5 فولت، متصلة بآلة حاسبة يمر بها تيار 0.002 أمبير. احسب مقاومة الآلة الحاسبة.',unit:'أوم',ans:3000,
+ steps:['الأعمدة على التوالي، فالقوة الكلية = 4 × 1.5 = 6 فولت.','المقاومة = فرق الجهد ÷ التيار.','R = 6 ÷ 0.002 = 3000 أوم.'],
+ why:'قسمة على 0.002 تساوي ضرب في 500: 6 × 500 = 3000.',
+ mine:['chk','بدأت صح: كتبت R = V ÷ I وجبت 6 فولت 👏 والباقي نكمّله: 6 ÷ 0.002 = 3000 أوم.']},
+{m:2,pg:'75',n:'س3 (أ-1)',type:'mcq',q:'اكتب ما تدل عليه العبارة: التأثير الدوراني الناتج عن قوتين متساويتين في المقدار ومتضادتين في الاتجاه وتختلفان في خط العمل.',opts:['عزم الازدواج','القوة الدافعة الكهربية','المقاومة النوعية','الحث الكهرومغناطيسي'],ans:0,
+ steps:['قوتين متساويتين ومتضادتين وخطوط عملهما مختلفة بتعمل دوران.','ده اسمه عزم الازدواج، وهو اللي بيلف ملف المحرك.'],
+ mine:['ok','كتبت "عزم الازدواج"، صح ✅']},
+{m:2,pg:'75',n:'س3 (أ-2)',type:'mcq',q:'اكتب ما تدل عليه العبارة: شحنات كهربية سالبة تتحرك عشوائيًا داخل الفلز.',opts:['الإلكترونات الحرة','البروتونات','النيوترونات','الأيونات الموجبة'],ans:0,
+ steps:['في الفلزات الإلكترونات الخارجية سايبة وبتتحرك بحرية.','دي الإلكترونات الحرة، وهي اللي بتكوّن التيار.'],
+ mine:['ok','كتبت "الإلكترونات الحرة"، صح 👏']},
+{m:2,pg:'75',n:'س3 (ب-1) أ',type:'text',q:'اذكر أهمية: بطاقة كفاءة الطاقة بالنسبة للمستهلك.',model:'بتساعد المستهلك يختار الجهاز الأكفأ اللي بيستهلك كهربا أقل.',
+ steps:['البطاقة بتقيّم الجهاز من حيث استهلاك الكهربا.','المستهلك يشتري الأوفر ويوفّر في الفاتورة.'],
+ mine:['ok','كتبت "تساعد المستهلك على اختيار الجهاز الأقل استهلاكًا"، صح ✅']},
+{m:2,pg:'75',n:'س3 (ب-1) ب',type:'text',q:'اذكر أهمية: الريوستات المنزلق.',model:'بيتحكم في شدة التيار في الدائرة (بتغيير المقاومة).',
+ steps:['الريوستات مقاومة متغيّرة.','لما بنحرّك الزلاقة بتتغير المقاومة فتتغير شدة التيار.'],
+ mine:['ok','كتبت إنه بيتحكم في شدة التيار، صح ✅']},
+{m:2,pg:'75',n:'س3 (ب-2) أ',type:'text',q:'من الشكل (سلك قابل للحركة بين قطبي مغناطيس N وS): ماذا يحدث عند غلق المفتاح؟',model:'يمر تيار في السلك فتؤثر عليه قوة مغناطيسية ويتحرك.',
+ steps:['غلق المفتاح يعني التيار بيمرّ في السلك.','سلك فيه تيار في مجال مغناطيسي بتتأثر بقوة.','السلك بيتحرك.'],
+ mine:['ok','كتبت "يتحرك السلك"، صح ✅']},
+{m:2,pg:'75',n:'س3 (ب-2) ب',type:'text',q:'ماذا يحدث عند عكس قطبي المصدر الكهربي ثم غلق المفتاح؟',model:'السلك يتحرك في الاتجاه المعاكس للاتجاه الأول.',
+ steps:['عكس قطبي المصدر بيعكس اتجاه التيار.','اتجاه القوة بيتعكس.','فالسلك يتحرك عكس حركته الأولى.'],
+ mine:['ok','كتبت "يتحرك عكس الاتجاه"، صح ✅']},
+{m:2,pg:'76',n:'س4 (أ-1)',type:'mcq',q:'عند زيادة الشغل المبذول لنقل كمية من الكهربية بين طرفي موصل إلى الضعف، فإن فرق الجهد بين طرفي الموصل ......',opts:['يزيد للضعف','يقل للنصف','يظل ثابتًا'],ans:0,
+ steps:['فرق الجهد = الشغل ÷ الشحنة.','الشغل بقى ضعف والشحنة زي ما هي.','يبقى فرق الجهد بقى ضعف.'],
+ mine:['ok','كتبت "يزيد للضعف"، صح ✅']},
+{m:2,pg:'76',n:'س4 (أ-2)',type:'mcq',q:'طوّر العالم ...... المصباح الكهربي الذي يدوم طويلًا.',opts:['إديسون','أورستد','فاراداي','أوم'],ans:0,
+ steps:['إديسون هو اللي جرّب خيوط كتيرة لحد ما طوّر مصباح بيدوم وقت طويل.'],
+ mine:['unc','الاسم اللي كتبته خطه صغير عندي، قارنه بـ: إديسون.']},
+{m:2,pg:'76',n:'س4 (ب-1)',type:'text',q:'قارن بين: الأميتر والفولتميتر (من حيث طريقة توصيله في الدائرة الكهربية).',model:'الأميتر يتوصل على التوالي، والفولتميتر يتوصل على التوازي.',
+ steps:['الأميتر بيقيس التيار، فلازم التيار كله يعدّي فيه: على التوالي.','الفولتميتر بيقيس فرق الجهد بين نقطتين: على التوازي.'],
+ mine:['ok','كتبت "توالي / توازي"، وده الصح 👏 (بس اتأكد إن الترتيب يطابق الأميتر ثم الفولتميتر).']},
+{m:2,pg:'76',n:'س4 (ب-2)',type:'text',q:'قارن بين: المحرك الكهربي والمولد الكهربي (من حيث تحولات الطاقة).',model:'المحرك: طاقة كهربية ← طاقة حركية.\nالمولد: طاقة حركية ← طاقة كهربية.',
+ steps:['المحرك بياخد كهربا ويطلّع حركة.','المولد بياخد حركة ويطلّع كهربا.'],
+ mine:['chk','كتبت "من كهربا إلى حركة" وده صح للمحرك 👏 ناقص المولد: من حركة إلى كهربا.']},
+// ===== التراكمي =====
+{m:3,pg:'76',n:'س1 (1)',type:'mcq',q:'الشكل يوضّح ثلاثة أسلاك من نفس المعدن مقاوماتها R1 وR2 وR3 (من أعلى لأسفل). ما الترتيب الصحيح لقيم مقاومتها؟',opts:['R3 > R2 > R1','R1 > R2 > R3','R3 > R1 > R2','R2 > R3 > R1'],ans:2,
+ steps:['نفس المعدن، يبقى الفرق في الطول ومساحة المقطع بس.','المقاومة بتزيد مع الطول وتقل مع سمك السلك.','R3 أطول سلك ورفيع: أكبر مقاومة.','R2 أسمك من R1 وبنفس الطول: أقل مقاومة.','الترتيب: R3 > R1 > R2.'],
+ mine:['unc','السؤال ده ماكنش عليه علامة. (افترضت إن الأسلاك مرقّمة من فوق لتحت زي ما في الصورة).']},
+{m:3,pg:'76',n:'س1 (2)',type:'mcq',q:'جهازان كهربيان (X) و(Y) قدرتهما 1000 وات و2000 وات على الترتيب. إذا استهلك الجهاز X طاقة معينة عند تشغيله 3 ساعات، فما زمن تشغيل الجهاز Y ليستهلك نفس الكمية من الطاقة؟',opts:['6 ساعات','3 ساعات','1.5 ساعة','1 ساعة'],ans:2,
+ steps:['الطاقة = القدرة × الزمن.','الجهاز X: 1000 × 3 = 3000 وات ساعة.','الجهاز Y قدرته ضعف، يبقى يحتاج نص الوقت.','2000 × t = 3000 فيطلع t = 1.5 ساعة.'],
+ why:'القدرة الأكبر بتخلّص نفس الطاقة في وقت أقل. ضعف القدرة = نص الزمن.',
+ mine:['unc','السؤال ده ماكنش عليه علامة في الصورة.']}
+];
+var MODELS={1:{n:'النموذج الأول',s:'صفحات 72–74'},2:{n:'النموذج الثاني',s:'صفحات 74–76'},3:{n:'الامتحان التراكمي',s:'صفحة 76'}};
+var ST=JSON.parse(localStorage.getItem('sci2exam')||'{}');
+var cur=1;
+function save(){localStorage.setItem('sci2exam',JSON.stringify(ST));upd()}
+function upd(){var d=0,ok=0;Q.forEach(function(q,i){if(ST[i]){d++;if(ST[i]===1)ok++}});
+ document.getElementById('sc').textContent='النتيجة: '+ok+' / '+d;document.getElementById('pr').textContent=d+'/'+Q.length;
+ document.getElementById('bar').style.width=(100*d/Q.length)+'%';
+ var f=document.getElementById('final');
+ if(d===Q.length){var p=Math.round(100*ok/Q.length);f.innerHTML='<div class="final">🎉 خلصت كل الأسئلة! نتيجتك '+ok+' من '+Q.length+' ('+p+'%)<br><small>'+(p>=80?'ممتاز، إنت جاهز لجزء الكهربا 💪':'كويس، راجع الأسئلة اللي غلطت فيها وعيدها')+'</small><br><button class="btn o" onclick="resetAll()">ابدأ من الأول 🔁</button></div>'}else f.innerHTML=''}
+function resetAll(){ST={};save();draw()}
+function tabs(){document.getElementById('tabs').innerHTML=[1,2,3].map(function(m){return '<button class="tab '+(m===cur?'on':'')+'" onclick="cur='+m+';draw()">'+MODELS[m].n+'<small>'+MODELS[m].s+'</small></button>'}).join('')}
+function board(q,i){var s=q.steps.map(function(t,k){return '<div class="step'+(k===0?' on':'')+'"><b class="ord">'+(q.steps.length>1?ORD[k]:'')+'</b>'+t+'</div>'}).join('');
+ return '<div class="board"><div class="blob" style="width:90px;height:90px;background:#6c4cf1;top:-20px;left:-20px"></div><div class="blob" style="width:70px;height:70px;background:#2bb673;bottom:-10px;right:20px"></div><h4>🧑‍🏫 الشرح خطوة خطوة</h4>'+s+
+ '<div class="why" id="why'+i+'">🤔 بشكل أبسط: '+(q.why||'ارجع للخطوة اللي قبلها وخدها واحدة واحدة، وكل خطوة جملة واحدة بسيطة.')+'</div>'+
+ (q.steps.length>1?'<button class="btn sec" onclick="nextStep(this)">الخطوة اللي بعدها ⏭️</button>':'')+
+ '<button class="btn o" onclick="document.getElementById(\'why'+i+'\').classList.toggle(\'on\')">مش فاهم 🤔</button></div>'}
+function nextStep(b){var steps=b.parentNode.querySelectorAll('.step');for(var k=0;k<steps.length;k++){if(!steps[k].classList.contains('on')){steps[k].classList.add('on');if(k===steps.length-1)b.style.display='none';return}}b.style.display='none'}
+function mineBox(q){var m=q.mine;if(!m)return '';var c=m[0]==='ok'?'ok':(m[0]==='chk'?'chk':'unc');var ic=m[0]==='ok'?'✅':(m[0]==='chk'?'💛':'🔎');return '<div class="mine '+c+'">'+ic+' إجابتك في الكتاب: '+m[1]+'</div>'}
+function after(i,good,txt){var q=Q[i];var el=document.getElementById('ans'+i);
+ var res='<div class="res '+(good===1?'good':(good===0?'bad':'info'))+'">'+txt+'</div>'+(q.type==='mcq'||q.type==='num'?'<div class="model">'+(q.type==='num'?q.ans+' '+q.unit:q.opts[q.ans])+'</div>':(q.type==='text'?'<div class="model" style="font-size:15px;text-align:right">'+q.model.replace(/\n/g,'<br>')+'</div>':(q.type==='draw'?'<div class="model" style="background:#fff">'+q.svg+'</div>':'')))+board(q,i)+mineBox(q);
+ el.innerHTML=res}
+function pickMcq(i,k){var q=Q[i];if(ST[i])return;var good=k===q.ans?1:2;ST[i]=good;save();var b=document.querySelectorAll('#q'+i+' .opt');b.forEach(function(x,j){x.classList.add('locked');if(j===q.ans)x.classList.add('ok');else if(j===k)x.classList.add('no')});after(i,good===1?1:0,good===1?'برافو! إجابة صح 🎉':'مش بالظبط، بص على الصح والشرح 👇')}
+function checkNum(i){var q=Q[i];if(ST[i])return;var v=parseFloat(String(document.getElementById('in'+i).value).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(',','.'));if(isNaN(v)){alert('اكتب رقم الأول');return}var tol=q.tol||0.001;var good=Math.abs(v-q.ans)<=tol?1:2;ST[i]=good;save();after(i,good===1?1:0,good===1?'ظبط! '+v+' '+q.unit+' صح 🎉':'إنت كتبت '+v+'. الصح '+q.ans+' '+q.unit+'، بص على الشرح خطوة خطوة 👇')}
+function showText(i){var q=Q[i];var typed=document.getElementById('in'+i).value.trim();if(!typed&&!confirm('لسه ما كتبتش إجابتك. تشوف النموذجية؟'))return;document.getElementById('ans'+i).innerHTML='<div class="res info">دي الإجابة النموذجية، قارنها بإجابتك وقيّم نفسك بصراحة:</div><div class="model" style="font-size:15px;text-align:right">'+q.model.replace(/\n/g,'<br>')+'</div>'+board(q,i)+mineBox(q)+'<button class="btn g" onclick="selfGrade('+i+',1)">جبتها صح ✅</button><button class="btn o" onclick="selfGrade('+i+',2)">ناقصة / محتاجة مراجعة 🔁</button>'}
+function selfGrade(i,g){ST[i]=g;save();var el=document.getElementById('ans'+i);var btns=el.querySelectorAll('button.g,button.o');btns.forEach(function(b){if(/جبتها|ناقصة/.test(b.textContent))b.remove()});el.insertAdjacentHTML('afterbegin','<div class="res '+(g===1?'good':'info')+'">'+(g===1?'حلو! اتسجّلت ✅':'ولا يهمك، المراجعة هي اللي بتثبّت المعلومة 💪')+'</div>')}
+function showDraw(i){var q=Q[i];document.getElementById('ans'+i).innerHTML='<div class="res info">ده رسم نموذجي، قارن بيه رسمتك:</div><div class="model" style="background:#fff">'+q.svg+'</div>'+board(q,i)+mineBox(q)+'<button class="btn g" onclick="selfGrade('+i+',1)">رسمتها صح ✅</button><button class="btn o" onclick="selfGrade('+i+',2)">محتاجة مراجعة 🔁</button>'}
+function draw(){tabs();var h='';Q.forEach(function(q,i){if(q.m!==cur)return;var body='';
+ if(q.type==='mcq')body=q.opts.map(function(o,k){return '<button class="opt" onclick="pickMcq('+i+','+k+')">'+o+'</button>'}).join('');
+ else if(q.type==='num')body='<div class="row"><label>الإجابة:</label><input class="num" id="in'+i+'" inputmode="decimal" placeholder="اكتب الرقم"><span>'+q.unit+'</span></div><button class="btn" onclick="checkNum('+i+')">تأكد ✔️</button>';
+ else if(q.type==='text')body='<textarea id="in'+i+'" placeholder="اكتب إجابتك هنا بكلامك..."></textarea><button class="btn" onclick="showText('+i+')">شوف الإجابة النموذجية 👀</button>';
+ else body='<button class="btn" onclick="showDraw('+i+')">شوف الرسم النموذجي 👀</button>';
+ h+='<div class="q" id="q'+i+'"><div class="meta">ص '+q.pg+' • '+q.n+'</div><h3>'+q.q+'</h3>'+body+'<div id="ans'+i+'"></div></div>'});
+ document.getElementById('list').innerHTML=h;
+ // restore answered state (shows solution again)
+ Q.forEach(function(q,i){if(q.m===cur&&ST[i]&&q.type==='mcq'){var b=document.querySelectorAll('#q'+i+' .opt');b.forEach(function(x,j){x.classList.add('locked');if(j===q.ans)x.classList.add('ok')});after(i,ST[i]===1?1:0,ST[i]===1?'إجابتك كانت صح 🎉':'الصح هو اللي عليه علامة، راجع الشرح 👇')}
+ else if(q.m===cur&&ST[i]&&q.type==='num'){after(i,ST[i]===1?1:0,ST[i]===1?'جبتها صح قبل كده 🎉':'جاوبتها قبل كده، الحل تحت 👇')}
+ else if(q.m===cur&&ST[i]&&(q.type==='text'||q.type==='draw')){document.getElementById('ans'+i).innerHTML='<div class="res '+(ST[i]===1?'good':'info')+'">'+(ST[i]===1?'اتسجّلت صح ✅':'محتاجة مراجعة 🔁')+'</div><button class="btn o" onclick="'+(q.type==='text'?'showText':'showDraw')+'('+i+')">شوف الحل تاني</button>'}});
+ upd()}
+draw();
+</script>
+</body>
+</html>
